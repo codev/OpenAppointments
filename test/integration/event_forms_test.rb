@@ -34,7 +34,14 @@ class EventFormsTest < ActionDispatch::IntegrationTest
     travel_to Time.zone.local(2026, 7, 20, 9, 7) do
       get "/appointments/new"
       assert_select "turbo-frame#event form#appointment-form[action='/appointments'][method=post][data-ask-notify]" do
-        assert_select "#start-datetime[value='20/07/2026 9:15 am']"
+        # No start: the free slot picker finds one. Its date field is not posted.
+        assert_select "#start-datetime[value='']"
+        assert_select "#free-slot-picker[data-exclude=''] #free-date:not([name])"
+        assert_select "#free-slot-picker #free-time[required]" do
+          assert_select "option[value='']", text: "Pick a free time"
+          assert_select "option[value=other]", text: "Other time"
+        end
+        assert_select "#free-slot-picker .form-text", text: "Days with a free slot for this length are marked."
         assert_select "#appointment-duration[type=number][name='appointment[duration]'][min='5'][required][value='60']" # the first listed service lasts an hour
         assert_select "label[for=appointment-duration]", text: I18n.t("ea.duration_minutes")
         assert_select "#end-datetime", count: 0
@@ -115,6 +122,7 @@ class EventFormsTest < ActionDispatch::IntegrationTest
     get "/appointments/#{appointments(:upcoming).id}/edit"
     assert_select "form#appointment-form[action=?] input[name=_method][value=patch]", "/appointments/#{appointments(:upcoming).id}"
     assert_select "#start-datetime[value='20/07/2026 10:00 am']"
+    assert_select "#free-slot-picker[data-exclude=?]", appointments(:upcoming).id.to_s
     assert_select "#appointment-duration[value=?]", appointments(:upcoming).duration_minutes.to_s
     assert_select "#customer-id[value=?]", users(:jx).id.to_s
     assert_select "#name[value=JX]"

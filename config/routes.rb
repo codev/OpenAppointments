@@ -20,6 +20,9 @@ Rails.application.routes.draw do
   get "free" => "free#index", as: :free
   # Event dialog forms (rendered into the calendar pages' event frame)
   resources :appointments, only: %i[new create edit update] do
+    collection do
+      get :free
+    end
     member do
       get :remove, action: :remove_form
       post :remove

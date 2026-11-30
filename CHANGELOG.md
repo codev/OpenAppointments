@@ -3,6 +3,12 @@
 The about page lists these notes; every release needs a section here matching
 CloudronManifest.json.
 
+## 4.0.0
+
+- Appointment dialog: a free slot picker finds the time. The date picker marks the days on which the stylist has a gap for the length (a dot), shows busy working days in a mid grey and closed days in a lighter grey, and lands on the first day with a free slot. Choosing a day lists its free start times in a Free times dropdown, at the service's step; picking one sets the start. Other time shows the plain start field for meetings, times off the grid or deliberate double booking. Staff booking ignores the public notice and future booking limits. Editing keeps the appointment's own slot in the list.
+
+- Book again opens this dialog straight away for the same client, service, stylist, length and notes, with the picker finding the slot. The 3.9.0 notice and free slot click are gone.
+
 ## 3.9.0
 
 - Appointment dialog: a client without a language set (everyone brought over from 10to8) no longer makes the dialog ask for one; the default language is used and filled in for existing clients.

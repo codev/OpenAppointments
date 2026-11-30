@@ -53,6 +53,48 @@ class AppointmentsController < ApplicationController
     render_form :form
   end
 
+  # GET /appointments/free?provider_id=&service_id=&duration=&exclude=&month=YYYY-MM
+  # GET /appointments/free?provider_id=&service_id=&duration=&exclude=&date=YYYY-MM-DD
+  # The dialog's free slot lookup, from the stylist's diary alone (no public
+  # notice or future booking limits). A month answers { free: [dates with a gap
+  # for the length], full: [working days without one] }, past and closed days
+  # left out; a date answers { hours: ["HH:MM", ...] }. The service gives the
+  # step between start times; exclude is the appointment being edited.
+  def free
+    head :forbidden and return if cannot?(:add, :appointments)
+    ensure_event_permission!(params[:provider_id])
+
+    provider = User.providers.find(params[:provider_id])
+    duration = params[:duration].to_i
+    head :bad_request and return unless duration.positive?
+
+    interval = Service.find_by(id: params[:service_id])&.slot_interval.to_i
+    lookup = { interval: interval.positive? ? interval : 15, exclude_appointment_id: params[:exclude].presence }
+    engine = Availability::Engine.new
+
+    if params[:month].present?
+      first = Date.strptime(params[:month], "%Y-%m")
+      last = first.end_of_month
+      engine.preload([ provider ], first, last)
+      free, full = [], []
+      (first..last).each do |day|
+        next if day < BookingWindows.business_today
+
+        date = day.strftime("%Y-%m-%d")
+        next unless engine.working?(date, provider)
+
+        (engine.free_hours(date, provider, duration, **lookup).any? ? free : full) << date
+      end
+      render json: { free: free, full: full }
+    elsif params[:date].present?
+      render json: { hours: engine.free_hours(params[:date], provider, duration, **lookup) }
+    else
+      head :bad_request
+    end
+  rescue ArgumentError
+    head :bad_request
+  end
+
   # GET /appointments/:id/edit
   def edit
     head :forbidden and return if cannot?(:edit, :appointments)
@@ -245,16 +287,15 @@ class AppointmentsController < ApplicationController
     @appointment.id_services = @services.find { |service| offered.include?(service.id) }&.id
   end
 
-  # The next quarter hour, for the duration of the chosen (else the first offered) service.
+  # The duration of the chosen (else the first offered) service. Without a
+  # start the dialog's picker finds the slot; a free slot click passes only the start.
   def default_times
     duration = (@appointment.service || @services.first)&.duration || 60
     if @appointment.start_datetime.blank?
-      start = BookingWindows.wall_clock_now
-      minutes = start.min
-      @appointment.start_datetime = minutes.zero? ? start : start.change(min: 0) + ((minutes / 15) + 1) * 15.minutes
+      @duration = duration
+    else
+      @appointment.end_datetime ||= @appointment.start_datetime + duration.minutes
     end
-    # A free slot click passes only the start.
-    @appointment.end_datetime ||= @appointment.start_datetime + duration.minutes
   end
 
   def load_form_data
