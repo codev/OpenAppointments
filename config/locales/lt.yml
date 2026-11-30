@@ -1067,6 +1067,8 @@ lt:
     payments_expired_text: "Vizitas nebuvo laiku apmokėtas ir buvo atlaisvintas. Rezervuokite iš naujo."
     payments_abandoned_text: "Jūsų vizitas atšauktas ir nieko nenurašyta."
     payments_book_again: "Rezervuoti iš naujo"
+    book_again: "Rezervuoti iš naujo"
+    book_again_pick_slot: "Rezervuoti iš naujo {{name}}: spustelėkite laisvą laiką kitam vizitui."
     payments_stripe_webhook_url: "Webhook URL"
     payments_stripe_webhook_url_hint: "Pridėkite šį URL kaip webhook galinį tašką Stripe skydelyje skiltyje Developers > Webhooks, klausantį checkout.session.completed ir checkout.session.expired, tada aukščiau įklijuokite jo pasirašymo paslaptį. Webhook yra atsarginė priemonė: rezervacijos puslapis kreipiasi į Stripe, kai klientas grįžta, o kas penkias minutes tikrinamos rezervacijos, iš kurių niekas negrįžo."
     activity: "Veikla"

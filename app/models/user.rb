@@ -46,7 +46,7 @@ class User < ApplicationRecord
   # match on either indexed column.
   PHONE_MATCH = "users.phone_number = :number OR users.mobile_number = :number".freeze
 
-  before_validation :normalize_phones
+  before_validation :normalize_phones, :fill_language
   before_create -> { self.booking_slug ||= BookingSlug.unique_for(User) if provider? }
 
   # Customers who use this email (any case) or phone, however it was typed,
@@ -108,5 +108,11 @@ class User < ApplicationRecord
   def normalize_phones
     self.phone_number = Messaging::Template.e164(phone_number) if phone_number_changed?
     self.mobile_number = Messaging::Template.e164(mobile_number) if mobile_number_changed?
+  end
+
+  # A user without a language (10to8 imports had none) takes the default, so
+  # the appointment dialog never has to ask for one.
+  def fill_language
+    self.language = Setting.get("default_language", "english") if language.blank?
   end
 end

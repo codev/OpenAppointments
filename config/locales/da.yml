@@ -1067,6 +1067,8 @@ da:
     payments_expired_text: "Aftalen blev ikke betalt i tide og er frigivet. Book venligst igen."
     payments_abandoned_text: "Din aftale er annulleret, og der er ikke trukket noget."
     payments_book_again: "Book igen"
+    book_again: "Book igen"
+    book_again_pick_slot: "Book igen for {{name}}: klik på en ledig tid til den næste aftale."
     payments_stripe_webhook_url: "Webhook-URL"
     payments_stripe_webhook_url_hint: "Tilføj denne URL som webhook-endpoint i Stripe Dashboard under Developers > Webhooks, der lytter efter checkout.session.completed og checkout.session.expired, og indsæt dens signeringshemmelighed ovenfor. Webhooken er et sikkerhedsnet: bookingsiden spørger Stripe, når kunden vender tilbage, og hvert femte minut tjekker en oprydning bookinger, hvor ingen vendte tilbage."
     activity: "Aktivitet"

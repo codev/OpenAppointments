@@ -1067,6 +1067,8 @@ zh:
     payments_expired_text: "预约未在限时内支付，已被释放。请重新预约。"
     payments_abandoned_text: "您的预约已取消，且未收取任何费用。"
     payments_book_again: "重新预约"
+    book_again: "重新预约"
+    book_again_pick_slot: "为 {{name}} 重新预约：点击一个空闲时段以安排下次预约。"
     payments_stripe_webhook_url: "Webhook 网址"
     payments_stripe_webhook_url_hint: "请在 Stripe Dashboard 的 Developers > Webhooks 将此网址添加为 Webhook 端点，监听 checkout.session.completed 和 checkout.session.expired，然后将其签名密钥粘贴到上方。Webhook 是兜底机制：顾客返回时预约页面会向 Stripe 查询，并且每五分钟会检查顾客未返回的预约。"
     activity: "活动"

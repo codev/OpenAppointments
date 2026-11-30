@@ -1067,6 +1067,8 @@ pl:
     payments_expired_text: "Wizyta nie została opłacona na czas i termin został zwolniony. Zarezerwuj ponownie."
     payments_abandoned_text: "Twoja wizyta została anulowana i nic nie zostało pobrane."
     payments_book_again: "Zarezerwuj ponownie"
+    book_again: "Zarezerwuj ponownie"
+    book_again_pick_slot: "Zarezerwuj ponownie dla {{name}}: kliknij wolny termin na następną wizytę."
     payments_stripe_webhook_url: "Adres URL webhooka"
     payments_stripe_webhook_url_hint: "Dodaj ten adres URL jako punkt końcowy webhooka w panelu Stripe w sekcji Developers > Webhooks, nasłuchujący zdarzeń checkout.session.completed i checkout.session.expired, a następnie wklej powyżej jego sekret podpisu. Webhook to siatka bezpieczeństwa: strona rezerwacji sprawdza w Stripe po powrocie klienta, a co pięć minut cykliczne sprawdzenie obejmuje rezerwacje, z których nikt nie wrócił."
     activity: "Aktywność"

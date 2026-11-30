@@ -1067,6 +1067,8 @@ mr:
     payments_expired_text: "अपॉइंटमेंटचे पैसे वेळेत दिले गेले नाहीत आणि ती मोकळी केली आहे. कृपया पुन्हा बुक करा."
     payments_abandoned_text: "तुमची अपॉइंटमेंट रद्द झाली आहे आणि काहीही आकारले गेले नाही."
     payments_book_again: "पुन्हा बुक करा"
+    book_again: "पुन्हा बुक करा"
+    book_again_pick_slot: "{{name}} साठी पुन्हा बुक करा: पुढील अपॉइंटमेंटसाठी रिकाम्या स्लॉटवर क्लिक करा."
     payments_stripe_webhook_url: "वेबहूक URL"
     payments_stripe_webhook_url_hint: "हा URL Stripe डॅशबोर्डमध्ये Developers > Webhooks खाली वेबहूक एंडपॉइंट म्हणून जोडा, checkout.session.completed आणि checkout.session.expired ऐकण्यासाठी, मग त्याचे सायनिंग सिक्रेट वर पेस्ट करा. वेबहूक ही सुरक्षा जाळी आहे: ग्राहक परत आल्यावर बुकिंग पान Stripe कडे तपासते, आणि कोणी परत न आलेल्या बुकिंगची दर पाच मिनिटांनी तपासणी होते."
     activity: "क्रियाकलाप"

@@ -1067,6 +1067,8 @@ hu:
     payments_expired_text: "Az időpont nem lett időben kifizetve, ezért felszabadult. Kérjük, foglaljon újra."
     payments_abandoned_text: "Az időpontja törölve lett, és semmit sem terheltünk."
     payments_book_again: "Foglalás újra"
+    book_again: "Foglalás újra"
+    book_again_pick_slot: "Foglalás újra {{name}} részére: kattintson egy szabad időpontra a következő foglaláshoz."
     payments_stripe_webhook_url: "Webhook URL"
     payments_stripe_webhook_url_hint: "Adja hozzá ezt az URL-t webhook végpontként a Stripe Dashboardon a Developers > Webhooks alatt, a checkout.session.completed és a checkout.session.expired eseményekre figyelve, majd illessze be fent az aláírási titkát. A webhook biztonsági háló: a foglalási oldal az ügyfél visszatérésekor ellenőriz a Stripe-nál, és ötpercenként egy átfésülés ellenőrzi azokat a foglalásokat, amelyekből senki sem tért vissza."
     activity: "Tevékenység"

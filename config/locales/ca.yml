@@ -1067,6 +1067,8 @@ ca:
     payments_expired_text: "La cita no s'ha pagat a temps i s'ha alliberat. Torneu a reservar."
     payments_abandoned_text: "La vostra cita s'ha cancel·lat i no s'ha cobrat res."
     payments_book_again: "Reserva de nou"
+    book_again: "Reserva de nou"
+    book_again_pick_slot: "Reserva de nou per a {{name}}: fes clic a una franja lliure per a la propera cita."
     payments_stripe_webhook_url: "URL del webhook"
     payments_stripe_webhook_url_hint: "Afegiu aquesta URL com a punt final de webhook al tauler de Stripe, a Developers > Webhooks, escoltant checkout.session.completed i checkout.session.expired, i enganxeu a dalt el seu secret de signatura. El webhook és una xarxa de seguretat: la pàgina de reserves consulta Stripe quan el client torna, i cada cinc minuts un escombrat revisa les reserves de les quals ningú no ha tornat."
     activity: "Activitat"

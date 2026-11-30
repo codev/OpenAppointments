@@ -100,10 +100,12 @@ App.Components.EventModal = (function () {
         $('.event-form .provider-timezone').text(picked.data('timezone') || '-');
     }
 
+    // A customer without a language keeps the dialog's default one.
     function fillCustomer(customer) {
         const fields = {
             'customer-id': customer.id, 'name': customer.name, 'email': customer.email, 'phone-number': customer.phone_number,
-            'address': customer.address, 'city': customer.city, 'zip-code': customer.zip_code, 'language': customer.language,
+            'address': customer.address, 'city': customer.city, 'zip-code': customer.zip_code,
+            'language': customer.language || $('#language').val(),
             'timezone': customer.timezone, 'customer-notes': customer.notes,
         };
         for (let i = 1; i <= 5; i++) {

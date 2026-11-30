@@ -1067,6 +1067,8 @@ fa:
     payments_expired_text: "قرار به موقع پرداخت نشد و آزاد شد. لطفاً دوباره رزرو کنید."
     payments_abandoned_text: "قرار شما لغو شد و هزینه‌ای دریافت نشد."
     payments_book_again: "رزرو دوباره"
+    book_again: "رزرو دوباره"
+    book_again_pick_slot: "رزرو دوباره برای {{name}}: برای نوبت بعدی روی یک زمان خالی کلیک کنید."
     payments_stripe_webhook_url: "نشانی وب‌هوک"
     payments_stripe_webhook_url_hint: "این نشانی را به‌عنوان نقطه پایانی وب‌هوک در داشبورد Stripe در بخش Developers > Webhooks اضافه کنید، با گوش دادن به checkout.session.completed و checkout.session.expired، سپس رمز امضای آن را در بالا بچسبانید. وب‌هوک یک پشتیبان است: صفحه رزرو هنگام بازگشت مشتری با Stripe بررسی می‌کند و هر پنج دقیقه رزروهایی که مشتری از آن‌ها برنگشته بررسی می‌شوند."
     activity: "فعالیت"

@@ -372,4 +372,50 @@ class CalendarModalsTest < ApplicationSystemTestCase
     assert_no_selector ".day-entry-unavailability", text: "Meeting - All staff", wait: 10
     assert_empty Appointment.unavailabilities.where(notes: "All staff")
   end
+
+  test "an existing customer without a language leaves the dialog's language on the default" do
+    Setting.set("default_language", "english")
+    users(:jx).update_columns(language: nil)
+    visit appointments_url
+    assert_selector "#insert-appointment", visible: :all, wait: 10
+    find("#calendar-actions [data-bs-toggle=dropdown]").click
+    find("#insert-appointment").click
+    assert_selector "#save-appointment", visible: true, wait: 5
+    wait_for_modal
+    within(find("#save-appointment").ancestor(".modal")) do
+      click_on "Select"
+      find("#existing-customers-list div", text: "JX", wait: 5).click
+      assert_field "name", with: "JX"
+      assert_select "language", selected: "English"
+    end
+  end
+
+  test "Book again on the Calendar: a selection during the slot pick opens the copied booking there, without asking the kind" do
+    Appointment.create!(provider: users(:zane), customer: users(:jx), service: services(:haircut),
+                        start_datetime: soon, end_datetime: soon + 30.minutes, appointment_status: AppointmentStatus.of("booked"),
+                        notes: "Fringe shorter")
+    visit calendar_url
+    open_event("JX")
+    within(".popover") { click_on "Book again" }
+    assert_selector "#book-again-notice", text: "Book again for JX", wait: 5
+    assert_no_selector ".modal.show"
+
+    slot = soon + 2.hours
+    page.execute_script(<<~JS, slot.iso8601, (slot + 15.minutes).iso8601, users(:zane).id.to_s)
+      App.Utils.CalendarEvents.newEventDialog({start: new Date(arguments[0]), end: new Date(arguments[1]), allDay: false},
+                                              {providerId: arguments[2]});
+    JS
+    assert_selector "#save-appointment", visible: true, wait: 5
+    assert_no_selector "#message-modal"
+    wait_for_modal
+    within(find("#save-appointment").ancestor(".modal")) do
+      assert_field "name", with: "JX"
+      assert_select "select-service", selected: services(:haircut).name
+      assert_select "select-provider", selected: "Zane"
+      assert_field "start-datetime", with: slot.strftime("%d/%m/%Y %-l:%M %P")
+      assert_field "appointment-duration", with: "30"
+      assert_field "appointment-notes", with: "Fringe shorter"
+    end
+    assert_no_selector "#book-again-notice"
+  end
 end

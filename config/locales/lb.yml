@@ -1067,6 +1067,8 @@ lb:
     payments_expired_text: "Den Termäin ass net rechtzäiteg bezuelt ginn a gouf fräigi ginn. Reservéiert w.e.g. nach eng Kéier."
     payments_abandoned_text: "Ären Termäin ass ofgesot ginn an et gouf näischt ofgebucht."
     payments_book_again: "Nach eng Kéier reservéieren"
+    book_again: "Nach eng Kéier reservéieren"
+    book_again_pick_slot: "Nach eng Kéier reservéieren fir {{name}}: klickt op eng fräi Zäit fir den nächsten Termin."
     payments_stripe_webhook_url: "Webhook-URL"
     payments_stripe_webhook_url_hint: "Setzt dës URL als Webhook-Endpunkt am Stripe Dashboard ënner Developers > Webhooks derbäi, lauschtert op checkout.session.completed a checkout.session.expired, a paste dann seng Ennerschrëftsgeheimnis uewen an. De Webhook ass e Sécherheetsnetz: d'Reservatiounssäit freet bei Stripe no, wann de Client zréckkënnt, an all fënnef Minutten kontrolléiert e Duerchgang d'Reservatiounen, vun deenen näischt zréckkoum."
     activity: "Aktivitéit"

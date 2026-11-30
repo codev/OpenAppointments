@@ -50,4 +50,17 @@ class UserTest < ActiveSupport::TestCase
       assert_equal [ customer ], User.customers_by_contact(phone: "+447700900123"), typed.inspect
     end
   end
+
+  test "a blank language becomes the default language on save" do
+    Setting.set("default_language", "english")
+    customer = User.create!(name: "Pat Blank", role: Role.find_by!(slug: Role::CUSTOMER), language: "")
+    assert_equal "english", customer.reload.language
+
+    users(:jx).update_columns(language: nil)
+    users(:jx).reload.save!
+    assert_equal "english", users(:jx).reload.language
+
+    users(:zane).update!(language: "german")
+    assert_equal "german", users(:zane).reload.language
+  end
 end

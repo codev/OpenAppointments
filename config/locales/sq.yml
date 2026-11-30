@@ -1067,6 +1067,8 @@ sq:
     payments_expired_text: "Takimi nuk u pagua në kohë dhe u lirua. Ju lutemi rezervoni përsëri."
     payments_abandoned_text: "Takimi juaj u anulua dhe nuk u tarifua asgjë."
     payments_book_again: "Rezervo përsëri"
+    book_again: "Rezervo përsëri"
+    book_again_pick_slot: "Rezervo përsëri për {{name}}: klikoni në një orar të lirë për takimin e radhës."
     payments_stripe_webhook_url: "URL e webhook-ut"
     payments_stripe_webhook_url_hint: "Shtoni këtë URL si pikë fundore webhook-u në panelin e Stripe te Developers > Webhooks, duke dëgjuar checkout.session.completed dhe checkout.session.expired, pastaj ngjitni sekretin e nënshkrimit më sipër. Webhook-u është një rrjetë sigurie: faqja e rezervimit kontrollon me Stripe kur klienti kthehet, dhe çdo pesë minuta kontrollohen rezervimet nga të cilat askush nuk u kthye."
     activity: "Aktiviteti"

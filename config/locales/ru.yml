@@ -1067,6 +1067,8 @@ ru:
     payments_expired_text: "Запись не была оплачена вовремя и освобождена. Пожалуйста, забронируйте снова."
     payments_abandoned_text: "Ваша запись отменена, деньги не списаны."
     payments_book_again: "Забронировать снова"
+    book_again: "Забронировать снова"
+    book_again_pick_slot: "Забронировать снова для {{name}}: нажмите на свободное время для следующей записи."
     payments_stripe_webhook_url: "URL вебхука"
     payments_stripe_webhook_url_hint: "Добавьте этот URL как конечную точку вебхука в панели Stripe: Developers > Webhooks, с событиями checkout.session.completed и checkout.session.expired, затем вставьте её секрет подписи выше. Вебхук служит страховкой: страница бронирования сверяется со Stripe, когда клиент возвращается, а раз в пять минут проверяются бронирования, с которых клиент не вернулся."
     activity: "Активность"

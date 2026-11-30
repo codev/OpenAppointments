@@ -1067,6 +1067,8 @@ ja:
     payments_expired_text: "時間内にお支払いがなかったため、予約枠を解放しました。もう一度ご予約ください。"
     payments_abandoned_text: "ご予約はキャンセルされ、請求は行われていません。"
     payments_book_again: "もう一度予約する"
+    book_again: "もう一度予約する"
+    book_again_pick_slot: "{{name}} さんの再予約：次の予約のために空き枠をクリックしてください。"
     payments_stripe_webhook_url: "Webhook URL"
     payments_stripe_webhook_url_hint: "この URL を Stripe ダッシュボードの Developers > Webhooks で Webhook エンドポイントとして追加し、checkout.session.completed と checkout.session.expired を受信するよう設定してから、その署名シークレットを上に貼り付けてください。Webhook は保険の役割です。お客様が戻った時に予約ページが Stripe に確認し、5 分ごとに、お客様が戻らなかった予約を一括でチェックします。"
     activity: "アクティビティ"
