@@ -32,7 +32,8 @@ class AppointmentsPageTest < ApplicationSystemTestCase
     end
     assert_selector "#save-appointment", visible: true, wait: 5
     assert_equal users(:zane).id.to_s, find("#select-provider").value
-    assert_match(/9:00 am/, find("#start-datetime").value)
+    assert_match(/9:00 am/, find("#start-datetime", visible: :all).value)
+    assert_select "free-time", selected: "9:00 am", wait: 5
     wait_for_modal
     within(find("#save-appointment").ancestor(".modal")) { click_on "Cancel" }
     assert_no_selector ".modal.show", wait: 5
@@ -181,46 +182,22 @@ class AppointmentsPageTest < ApplicationSystemTestCase
     assert_selector "#service-filter .dropdown-toggle", text: "Services (1)"
   end
 
-  def start_book_again
+  test "Book again on the List opens the booking dialog copied from the appointment, with the free slot picker" do
     visit appointments_url(date: @date)
     find(".day-entry-appointment", text: "JX - Trim Cut", wait: 5).click
     within(".popover", wait: 5) { click_on "Book again" }
-    assert_selector "#book-again-notice", text: "Book again for JX", wait: 5
-    assert_no_selector ".modal.show"
-  end
-
-  test "Book again on the List: the free slot clicked opens the booking copied from the appointment" do
-    start_book_again
-    first(".provider-column .day-entry-free").click
     assert_selector "#save-appointment", visible: true, wait: 5
     wait_for_modal
     within(find("#save-appointment").ancestor(".modal")) do
       assert_field "name", with: "JX"
       assert_select "select-service", selected: "Trim Cut"
       assert_select "select-provider", selected: "Zane"
-      assert_match(/9:00 am/, find("#start-datetime").value)
       assert_field "appointment-duration", with: "30"
       assert_field "appointment-notes", with: "Morning cut"
+      assert_selector "#free-time option", minimum: 3, wait: 5 # a free time between Pick and Other
+      assert_select "free-time", selected: "Pick a free time"
+      assert_no_selector "#start-datetime-field"
     end
-    assert_no_selector "#book-again-notice"
-  end
-
-  test "closing the Book again notice, or Escape, ends the slot pick and a free slot opens a plain booking" do
-    start_book_again
-    find("#book-again-notice .btn-close").click
-    assert_no_selector "#book-again-notice"
-    first(".provider-column .day-entry-free").click
-    assert_selector "#save-appointment", visible: true, wait: 5
-    wait_for_modal
-    within(find("#save-appointment").ancestor(".modal")) do
-      assert_field "name", with: ""
-      click_on "Cancel"
-    end
-    assert_no_selector ".modal.show", wait: 5
-
-    start_book_again
-    page.send_keys(:escape)
-    assert_no_selector "#book-again-notice"
   end
 end
 

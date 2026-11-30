@@ -52,6 +52,7 @@ class CalendarModalsTest < ApplicationSystemTestCase
         select "Trim Cut", from: "select-service"
         select "Zane", from: "select-provider"
         # Ahead of now, so the appointment has not ended and can still be cancelled.
+        select "Other time", from: "free-time"
         find("#start-datetime").set("#{soon.strftime('%d/%m/%Y %-l:%M %P')}\t")
         assert_field "appointment-duration", with: "30"
         click_on "Select"
@@ -282,6 +283,7 @@ class CalendarModalsTest < ApplicationSystemTestCase
     within(find("#save-appointment").ancestor(".modal")) do
       select "Trim Cut", from: "select-service"
       select "Zane", from: "select-provider"
+      select "Other time", from: "free-time"
       find("#start-datetime").set("#{start.strftime('%d/%m/%Y %-l:%M %P')}\t")
       click_on "Select"
       find("#existing-customers-list div", text: "JX", wait: 5).click
@@ -308,6 +310,7 @@ class CalendarModalsTest < ApplicationSystemTestCase
       select "Trim Cut", from: "select-service"
       assert_field "appointment-duration", with: "30"
       select "Zane", from: "select-provider"
+      select "Other time", from: "free-time"
       find("#start-datetime").set("#{soon.strftime('%d/%m/%Y %-l:%M %P')}\t")
       click_on "Select"
       find("#existing-customers-list div", text: "JX", wait: 5).click
@@ -390,21 +393,13 @@ class CalendarModalsTest < ApplicationSystemTestCase
     end
   end
 
-  test "Book again on the Calendar: a selection during the slot pick opens the copied booking there, without asking the kind" do
+  test "Book again on the Calendar opens the booking dialog copied from the appointment" do
     Appointment.create!(provider: users(:zane), customer: users(:jx), service: services(:haircut),
                         start_datetime: soon, end_datetime: soon + 30.minutes, appointment_status: AppointmentStatus.of("booked"),
                         notes: "Fringe shorter")
     visit calendar_url
     open_event("JX")
     within(".popover") { click_on "Book again" }
-    assert_selector "#book-again-notice", text: "Book again for JX", wait: 5
-    assert_no_selector ".modal.show"
-
-    slot = soon + 2.hours
-    page.execute_script(<<~JS, slot.iso8601, (slot + 15.minutes).iso8601, users(:zane).id.to_s)
-      App.Utils.CalendarEvents.newEventDialog({start: new Date(arguments[0]), end: new Date(arguments[1]), allDay: false},
-                                              {providerId: arguments[2]});
-    JS
     assert_selector "#save-appointment", visible: true, wait: 5
     assert_no_selector "#message-modal"
     wait_for_modal
@@ -412,10 +407,10 @@ class CalendarModalsTest < ApplicationSystemTestCase
       assert_field "name", with: "JX"
       assert_select "select-service", selected: services(:haircut).name
       assert_select "select-provider", selected: "Zane"
-      assert_field "start-datetime", with: slot.strftime("%d/%m/%Y %-l:%M %P")
       assert_field "appointment-duration", with: "30"
       assert_field "appointment-notes", with: "Fringe shorter"
+      assert_selector "#free-time option", minimum: 3, wait: 5
+      assert_no_selector "#start-datetime-field"
     end
-    assert_no_selector "#book-again-notice"
   end
 end

@@ -61,6 +61,7 @@ App.Components.EventModal = (function () {
         App.Utils.UI.initializeDateTimePicker($('.event-form .datetime-picker'));
         updateProviders();
         updateTimezone();
+        App.Components.FreeSlotPicker.initialize();
         modal().show();
         $('.event-form .modal-body').scrollTop(0);
     }

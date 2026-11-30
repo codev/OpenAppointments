@@ -100,10 +100,13 @@ class CalendarLoadingTest < ApplicationSystemTestCase
     retired = Service.create!(name: "Retired Service", duration: 30, price: 10, color: "#e3e3e3")
     nolink = User.create!(name: "Nolink", email: "nolink@example.org", role: users(:zane).role, timezone: "Europe/London")
     nolink.create_settings!(username: "nolink", password: Passwords.hash("nolinkpass1"), working_plan: user_settings(:zane).working_plan)
+    # Daytime on today's date: a slot an hour after "soon" would cross midnight late in the evening.
+    today = Time.now.in_time_zone(BROWSER_TIMEZONE)
+    morning = Time.new(today.year, today.month, today.day, 10, 0, 0)
     Appointment.create!(provider: users(:zane), customer: users(:jx), service: retired,
-                        start_datetime: soon, end_datetime: soon + 30.minutes, appointment_status: AppointmentStatus.of("booked"))
+                        start_datetime: morning, end_datetime: morning + 30.minutes, appointment_status: AppointmentStatus.of("booked"))
     Appointment.create!(provider: nolink, customer: users(:jx), service: retired,
-                        start_datetime: soon + 1.hour, end_datetime: soon + 90.minutes, appointment_status: AppointmentStatus.of("booked"))
+                        start_datetime: morning + 1.hour, end_datetime: morning + 90.minutes, appointment_status: AppointmentStatus.of("booked"))
     login_as_admin
     page.execute_script("window.localStorage.removeItem('OpenAppointments.CalendarFilter')")
     visit "/calendar"

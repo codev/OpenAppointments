@@ -39,16 +39,29 @@ module Availability
       consider_future_booking_limit(date, hours)
     end
 
+    # Free start times in a stylist's own diary for a length in minutes, as the
+    # appointment dialog offers them: the working plan, breaks, holidays, busy
+    # time and appointments decide, not the public notice and future limits.
+    # Times already passed on the stylist's clock are left out.
+    def free_hours(date, provider, duration, interval: 15, exclude_appointment_id: nil)
+      return [] if entire_date_blocked?(date)
+
+      periods = available_periods(date, provider, exclude_appointment_id)
+      reject_before(date, hours_in(date, periods, duration, interval), provider, now)
+    end
+
+    # A day the stylist's plan opens and no holiday blocks, booked up or not.
+    def working?(date, provider)
+      !entire_date_blocked?(date) && day_plan_for(date, provider).present?
+    end
+
     # Free {start:, end:} "HH:MM" pairs for the date, after breaks and events.
     def available_periods(date, provider, exclude_appointment_id = nil)
       raise ArgumentError, "Invalid date format provided." unless date.match?(/\A\d{4}-\d{2}-\d{2}\z/)
 
-      working_plan = provider.working_plan || {}
-      exceptions = exceptions_for(provider.id)
-
       events = events_for(date, provider, exclude_appointment_id) + blocked_for(date)
 
-      day_plan = exceptions.key?(date) ? exceptions[date] : working_plan[weekday(date)]
+      day_plan = day_plan_for(date, provider)
       return [] unless day_plan
 
       periods = {}
@@ -138,10 +151,15 @@ module Availability
 
     def generate_available_hours(date, service, empty_periods)
       interval = service.slot_interval.to_i.positive? ? service.slot_interval.to_i : 15
-      duration = service.duration.to_i
+      hours_in(date, empty_periods, service.duration.to_i, interval)
+    end
 
+    private
+
+    # Start times every interval minutes at which the length still fits the period.
+    def hours_in(date, periods, duration, interval)
       hours = []
-      empty_periods.each do |period|
+      periods.each do |period|
         current = wall_time(date, period["start"])
         period_end = wall_time(date, period["end"])
 
@@ -154,16 +172,12 @@ module Availability
       hours
     end
 
-    private
-
     def consider_multiple_attendants(date, service, provider, exclude_appointment_id)
       events = events_for(date, provider, exclude_appointment_id)
       unavailabilities = events.select(&:is_unavailability)
       blocked = blocked_for(date)
 
-      exceptions = exceptions_for(provider.id)
-      working_plan = provider.working_plan || {}
-      day_plan = exceptions.key?(date) ? exceptions[date] : working_plan[weekday(date)]
+      day_plan = day_plan_for(date, provider)
       return [] unless day_plan
 
       periods = [ { start: wall_time(date, day_plan["start"]), end: wall_time(date, day_plan["end"]) } ]
@@ -265,11 +279,23 @@ module Availability
     end
 
     def consider_book_advance_timeout(date, hours, provider)
-      zone = (@zones ||= {})[provider.id] ||= Time.find_zone!(provider.effective_timezone)
       threshold = now + (@advance_seconds ||= BookingWindows.minutes("book_advance_timeout") * 60)
+      reject_before(date, hours, provider, threshold)
+    end
 
-      hours = hours.reject { |hour| zone.parse("#{date} #{hour}").to_i <= threshold.to_i }
-      hours.sort
+    # The hours at or before the threshold dropped, on the stylist's clock; sorted.
+    def reject_before(date, hours, provider, threshold)
+      zone = (@zones ||= {})[provider.id] ||= Time.find_zone!(provider.effective_timezone)
+      hours.reject { |hour| zone.parse("#{date} #{hour}").to_i <= threshold.to_i }.sort
+    end
+
+    # The day's hours and breaks: a working plan exception for the date, else
+    # the weekday's plan; nil on a day off.
+    def day_plan_for(date, provider)
+      exceptions = exceptions_for(provider.id)
+      return exceptions[date] if exceptions.key?(date)
+
+      (provider.working_plan || {})[weekday(date)]
     end
 
     # Public booking ends on BookingWindows.last_bookable_date (the Future

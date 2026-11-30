@@ -137,4 +137,44 @@ class AvailabilityEngineTest < ActiveSupport::TestCase
   test "invalid date format raises" do
     assert_raises(ArgumentError) { @engine.available_periods("2026/07/20", @zane) }
   end
+
+  # Staff booking (the appointment dialog): free start times for a length in
+  # minutes, with the public notice and future limits left out.
+
+  test "free hours for a length follow the diary alone, not the public limits" do
+    Setting.set("book_advance_timeout", "1440")
+    Setting.set("future_booking_limit", "0")
+    zone = Time.find_zone!("Europe/London")
+    engine = Availability::Engine.new(now: zone.parse("2026-07-19 09:00"))
+    assert_empty engine.available_hours(DATE, @haircut, @zane)
+    assert_equal expected_monday_hours, engine.free_hours(DATE, @zane, 30)
+  end
+
+  test "free hours fit the length and step by the interval given" do
+    # Periods 09:00-10:00, 10:30-12:00, 13:00-14:30, 15:00-18:00.
+    assert_equal %w[09:00 10:30 11:00 13:00 13:30 15:00 15:30 16:00 16:30 17:00], @engine.free_hours(DATE, @zane, 60, interval: 30)
+    assert_equal %w[15:00], @engine.free_hours(DATE, @zane, 180)
+    assert_empty @engine.free_hours(DATE, @zane, 240)
+  end
+
+  test "free hours already passed on the stylist's clock are left out" do
+    zone = Time.find_zone!("Europe/London")
+    engine = Availability::Engine.new(now: zone.parse("#{DATE} 11:00"))
+    assert_equal expected_monday_hours.select { |hour| hour > "11:00" }, engine.free_hours(DATE, @zane, 30)
+  end
+
+  test "free hours keep the slot of the appointment being edited" do
+    hours = @engine.free_hours(DATE, @zane, 30, exclude_appointment_id: appointments(:upcoming).id)
+    assert_includes hours, "10:00"
+    assert_includes hours, "09:45"
+  end
+
+  test "a day is working when the plan opens it and no holiday blocks it" do
+    assert @engine.working?(DATE, @zane)
+    assert_not @engine.working?("2026-07-22", @zane) # Wednesday: null
+    2.times do |index|
+      BlockedPeriod.create!(name: "Holiday #{index}", start_datetime: Time.new(2026, 7, 20, 0, 0, 0), end_datetime: Time.new(2026, 7, 20, 23, 59, 0))
+    end
+    assert_not @engine.working?(DATE, @zane)
+  end
 end

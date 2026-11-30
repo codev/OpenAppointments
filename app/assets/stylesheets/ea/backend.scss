@@ -252,6 +252,37 @@ body .modal.full-screen .modal-push {
     opacity: 0.8;
 }
 
+/* Appointment dialog date picker: a dot under the days with a free slot for
+   the length; working days without one in a mid grey, closed days lighter. */
+#free-slot-picker .flatpickr-day.free-day {
+    font-weight: 600;
+}
+
+#free-slot-picker .flatpickr-day.free-day::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--bs-success);
+}
+
+#free-slot-picker .flatpickr-day.free-day.selected::after {
+    background: var(--bs-white);
+}
+
+#free-slot-picker .flatpickr-day.full-day {
+    color: #8a8a8a;
+    background: #e9e9e9;
+}
+
+#free-slot-picker .flatpickr-day.closed-day {
+    color: #c6c6c6;
+}
+
 #calendar-page .fc-daygrid-day-top {
     font-size: 11px;
 }
