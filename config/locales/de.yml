@@ -1067,6 +1067,8 @@ de:
     payments_expired_text: "Der Termin wurde nicht rechtzeitig bezahlt und wurde freigegeben. Bitte buchen Sie erneut."
     payments_abandoned_text: "Ihr Termin wurde storniert und es wurde nichts berechnet."
     payments_book_again: "Erneut buchen"
+    book_again: "Erneut buchen"
+    book_again_pick_slot: "Erneut buchen für {{name}}: Klicken Sie auf eine freie Zeit für den nächsten Termin."
     payments_stripe_webhook_url: "Webhook-URL"
     payments_stripe_webhook_url_hint: "Fügen Sie diese URL im Stripe-Dashboard unter Developers > Webhooks als Webhook-Endpunkt hinzu, mit den Ereignissen checkout.session.completed und checkout.session.expired, und tragen Sie dann dessen Signaturgeheimnis oben ein. Der Webhook ist ein Sicherheitsnetz: Die Buchungsseite fragt bei Stripe nach, wenn der Kunde zurückkehrt, und alle fünf Minuten prüft ein Durchlauf Buchungen, von denen niemand zurückkam."
     activity: "Aktivität"

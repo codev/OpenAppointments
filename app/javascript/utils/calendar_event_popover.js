@@ -321,6 +321,13 @@ App.Utils.CalendarEventPopover = (function () {
             ].filter(Boolean),
         });
 
+        // Book again: the next free slot clicked opens a new booking copied from this one.
+        const bookAgainButton = createPopoverButton(
+            'book-again-popover btn btn-outline-secondary ' + displayEdit,
+            'fas fa-calendar-plus',
+            'book_again',
+        );
+
         return $('<div/>', {
             html: [
                 ...createPopoverRow('start', formatDateTime(info.event.start)),
@@ -354,7 +361,7 @@ App.Utils.CalendarEventPopover = (function () {
                 renderCustomContent(info),
                 $('<hr/>'),
                 // A freed slot or an appointment that has ended cannot be cancelled.
-                createPopoverButtons(displayEdit, displayDelete, [messagesButton], data.frees_slot || info.event.end < new Date() ? 'd-none' : displayCancel),
+                createPopoverButtons(displayEdit, displayDelete, [messagesButton, bookAgainButton], data.frees_slot || info.event.end < new Date() ? 'd-none' : displayCancel),
             ],
         });
     }

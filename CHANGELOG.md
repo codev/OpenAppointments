@@ -3,6 +3,14 @@
 The about page lists these notes; every release needs a section here matching
 CloudronManifest.json.
 
+## 3.9.0
+
+- Appointment dialog: a client without a language set (everyone brought over from 10to8) no longer makes the dialog ask for one; the default language is used and filled in for existing clients.
+
+- Calendar: closed hours and breaks are shaded a clearly darker grey, so free time stands out.
+
+- Book again: the appointment popover (Calendar and List) has a Book again button. A notice asks for a free slot; the next free slot clicked, on the Calendar or the List, opens a new booking there for the same client, service and length, with the notes carried across. Closing the notice or pressing Escape stops the pick.
+
 ## 3.8.0
 
 - Busy time: Unavailability is now called Busy time and has types with their own colours (Meeting, Time off, Admin, Travel to start; add your own under Business settings > Busy Time Types). One busy time can cover several stylists at once, with a row each that are edited and deleted together; the calendar, List, Free and the calendar feed show the type. Backups keep busy times, and a rake task turns a service that was used for meetings into typed busy time.

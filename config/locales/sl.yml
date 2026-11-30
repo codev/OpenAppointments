@@ -1067,6 +1067,8 @@ sl:
     payments_expired_text: "Termin ni bil pravočasno plačan in je bil sproščen. Prosimo, rezervirajte znova."
     payments_abandoned_text: "Vaš termin je preklican in nič ni bilo zaračunano."
     payments_book_again: "Rezerviraj znova"
+    book_again: "Rezerviraj znova"
+    book_again_pick_slot: "Rezerviraj znova za {{name}}: kliknite na prost termin za naslednji obisk."
     payments_stripe_webhook_url: "URL webhooka"
     payments_stripe_webhook_url_hint: "Dodajte ta URL kot končno točko webhooka v nadzorni plošči Stripe v razdelku Developers > Webhooks, ki posluša checkout.session.completed in checkout.session.expired, nato zgoraj prilepite njeno podpisno skrivnost. Webhook je varnostna mreža: stran za rezervacijo preveri pri Stripe, ko se stranka vrne, vsakih pet minut pa se preverijo rezervacije, od koder se nihče ni vrnil."
     activity: "Dejavnost"

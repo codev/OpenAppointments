@@ -478,7 +478,8 @@ class BookingWizardWindowTest < ApplicationSystemTestCase
 
   test "the remember me checkbox on details step has visible styling when unchecked" do
     to_time_step
-    find(".flatpickr-day[aria-label='#{Date.current.strftime('%B %-d, %Y')}']", wait: 5).click
+    date = working_day(0)
+    find(".flatpickr-day[aria-label='#{date.strftime('%B %-d, %Y')}']", wait: 5).click
     find("#available-hours .available-hour", match: :first, wait: 5).click
     find("#button-next-3").click
     assert_selector "#wizard-frame-4", visible: :visible, wait: 5

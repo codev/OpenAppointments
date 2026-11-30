@@ -1067,6 +1067,8 @@ et:
     payments_expired_text: "Aja eest ei makstud õigeks ajaks ja see vabastati. Palun broneerige uuesti."
     payments_abandoned_text: "Teie broneering on tühistatud ja midagi pole maha võetud."
     payments_book_again: "Broneeri uuesti"
+    book_again: "Broneeri uuesti"
+    book_again_pick_slot: "Broneeri uuesti {{name}} jaoks: klõpsa vabal ajal järgmise kohtumise jaoks."
     payments_stripe_webhook_url: "Webhooki URL"
     payments_stripe_webhook_url_hint: "Lisage see URL webhooki lõpp-punktina Stripe'i juhtpaneelil jaotises Developers > Webhooks, kuulates sündmusi checkout.session.completed ja checkout.session.expired, ning kleepige selle allkirjastamise saladus ülalolevasse välja. Webhook on turvavõrk: broneerimisleht küsib Stripe'ilt, kui klient naaseb, ja iga viie minuti järel kontrollib läbivaatus broneeringuid, kust keegi ei naasnud."
     activity: "Tegevus"

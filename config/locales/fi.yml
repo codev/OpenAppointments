@@ -1067,6 +1067,8 @@ fi:
     payments_expired_text: "Aikaa ei maksettu ajoissa ja se on vapautettu. Tee varaus uudelleen."
     payments_abandoned_text: "Varauksesi on peruutettu eikä sinua ole veloitettu."
     payments_book_again: "Varaa uudelleen"
+    book_again: "Varaa uudelleen"
+    book_again_pick_slot: "Varaa uudelleen asiakkaalle {{name}}: napsauta vapaata aikaa seuraavaa varausta varten."
     payments_stripe_webhook_url: "Webhookin URL"
     payments_stripe_webhook_url_hint: "Lisää tämä URL webhook-päätepisteeksi Stripe Dashboardiin kohdassa Developers > Webhooks, kuuntelemaan tapahtumia checkout.session.completed ja checkout.session.expired, ja liitä sen allekirjoitusavain yllä olevaan kenttään. Webhook on varmistus: varaussivu tarkistaa Stripelta asiakkaan palatessa, ja viiden minuutin välein tarkistetaan varaukset, joista asiakas ei palannut."
     activity: "Toiminta"

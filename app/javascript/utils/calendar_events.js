@@ -24,6 +24,8 @@ App.Utils.CalendarEvents = (function () {
 
     let $popoverTarget = null;
     let lastFocusedEvent = null;
+    // The appointment a slot pick (Book again) copies, while one is on.
+    let bookAgainId = null;
     let reload = () => {};
 
     // Helpers
@@ -137,6 +139,13 @@ App.Utils.CalendarEvents = (function () {
         $calendarPage().on('click', '.edit-popover', onEditPopoverClick);
         $calendarPage().on('click', '.delete-popover', onDeletePopoverClick);
         $calendarPage().on('click', '.cancel-popover', onCancelPopoverClick);
+        $calendarPage().on('click', '.book-again-popover', onBookAgainPopoverClick);
+        $calendarPage().on('click', 'a.day-entry-free', onFreeEntryClick);
+        $(document).off('keydown.bookAgain').on('keydown.bookAgain', (event) => {
+            if (event.key === 'Escape') {
+                endBookAgain();
+            }
+        });
     }
 
     /**
@@ -204,8 +213,42 @@ App.Utils.CalendarEvents = (function () {
 
     // Event dialog: forms load into the event frame (components/event_modal.js shows it).
 
+    // Any dialog opening ends a slot pick, the one it was for or not.
     function openEventForm(url) {
         App.Components.EventModal.open(url);
+        endBookAgain();
+    }
+
+    // Book again: a slot pick for a copy of an appointment. A notice stays
+    // until the next free slot clicked, on the Calendar or the List, opens the
+    // dialog filled from the appointment, or the pick is closed.
+    function startBookAgain(data) {
+        bookAgainId = data.id;
+        $('#book-again-notice').remove();
+        const $notice = $(`
+            <div id="book-again-notice" class="toast bg-dark d-flex align-items-center show position-fixed p-1 m-4 bottom-0 end-0" role="status">
+                <div class="toast-body w-100 text-white"></div>
+                <button type="button" class="btn-close btn-close-white me-2" aria-label="${lang('close')}"></button>
+            </div>
+        `).appendTo('body');
+        $notice.find('.toast-body').text(lang('book_again_pick_slot').replace('{{name}}', data.customer?.name || '-'));
+        $notice.find('.btn-close').on('click', endBookAgain);
+    }
+
+    function endBookAgain() {
+        bookAgainId = null;
+        $('#book-again-notice').remove();
+    }
+
+    // A List free entry links to a plain new appointment; during a slot pick it carries the copy.
+    function onFreeEntryClick(event) {
+        if (!bookAgainId) {
+            return;
+        }
+        event.preventDefault();
+        const params = new URL(event.currentTarget.href).searchParams;
+        params.set('from', bookAgainId);
+        openEventForm('appointments/new?' + params.toString());
     }
 
     function query(params) {
@@ -216,6 +259,10 @@ App.Utils.CalendarEvents = (function () {
 
     function newEventDialog(info, preselect) {
         const start = moment(info.start).format(DATETIME);
+        if (bookAgainId) {
+            openEventForm('appointments/new?' + query({start, provider_id: preselect.providerId, from: bookAgainId}));
+            return;
+        }
         const buttons = [
             {
                 text: lang('unavailability'),
@@ -251,7 +298,7 @@ App.Utils.CalendarEvents = (function () {
     }
 
     function newAppointmentAt(providerId, start) {
-        openEventForm('appointments/new?' + query({start: moment(start).format(DATETIME), provider_id: providerId}));
+        openEventForm('appointments/new?' + query({start: moment(start).format(DATETIME), provider_id: providerId, from: bookAgainId}));
     }
 
     // A click-sized selection gets the service's duration (or an hour); the server adds it when end is empty.
@@ -396,6 +443,11 @@ App.Utils.CalendarEvents = (function () {
     function onCancelPopoverClick() {
         closePopover();
         removeAppointmentDialog(lastFocusedEvent.extendedProps.data.id, 'cancel');
+    }
+
+    function onBookAgainPopoverClick() {
+        closePopover();
+        startBookAgain(lastFocusedEvent.extendedProps.data);
     }
 
     // Drag and resize

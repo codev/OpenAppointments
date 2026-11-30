@@ -246,6 +246,12 @@ body .modal.full-screen .modal-push {
     background: var(--bs-secondary-bg) url('unavailability.jpg');
 }
 
+/* Closed hours and breaks are background events, which FullCalendar fades to
+   30%: too faint to tell from free time. */
+#calendar .fc-bg-event.fc-unavailability {
+    opacity: 0.8;
+}
+
 #calendar-page .fc-daygrid-day-top {
     font-size: 11px;
 }

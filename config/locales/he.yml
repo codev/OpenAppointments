@@ -1067,6 +1067,8 @@ he:
     payments_expired_text: "הפגישה לא שולמה בזמן ושוחררה. נא להזמין שוב."
     payments_abandoned_text: "הפגישה שלכם בוטלה ולא בוצע חיוב."
     payments_book_again: "הזמנה מחדש"
+    book_again: "הזמנה מחדש"
+    book_again_pick_slot: "הזמנה מחדש עבור {{name}}: לחצו על מועד פנוי לפגישה הבאה."
     payments_stripe_webhook_url: "כתובת Webhook"
     payments_stripe_webhook_url_hint: "הוסיפו את הכתובת הזו כנקודת קצה של webhook בלוח הבקרה של Stripe תחת Developers > Webhooks, עם האזנה ל-checkout.session.completed ול-checkout.session.expired, ואז הדביקו למעלה את סוד החתימה שלה. ה-webhook הוא רשת ביטחון: דף ההזמנה בודק מול Stripe כשהלקוח חוזר, וכל חמש דקות נבדקות הזמנות שהלקוח לא חזר מהן."
     activity: "פעילות"

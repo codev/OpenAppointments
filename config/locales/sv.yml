@@ -1067,6 +1067,8 @@ sv:
     payments_expired_text: "Tiden betalades inte i tid och har frigjorts. Vänligen boka igen."
     payments_abandoned_text: "Din bokning har avbokats och ingenting har debiterats."
     payments_book_again: "Boka igen"
+    book_again: "Boka igen"
+    book_again_pick_slot: "Boka igen för {{name}}: klicka på en ledig tid för nästa bokning."
     payments_stripe_webhook_url: "Webhook-URL"
     payments_stripe_webhook_url_hint: "Lägg till den här URL:en som webhook-slutpunkt i Stripe Dashboard under Developers > Webhooks, med lyssning på checkout.session.completed och checkout.session.expired, och klistra sedan in dess signeringshemlighet ovan. Webhooken är ett skyddsnät: bokningssidan kontrollerar med Stripe när kunden kommer tillbaka, och var femte minut kontrolleras bokningar som ingen kom tillbaka från."
     activity: "Aktivitet"

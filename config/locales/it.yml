@@ -1067,6 +1067,8 @@ it:
     payments_expired_text: "L'appuntamento non è stato pagato in tempo ed è stato rilasciato. Prenota di nuovo."
     payments_abandoned_text: "Il tuo appuntamento è stato annullato e non è stato addebitato nulla."
     payments_book_again: "Prenota di nuovo"
+    book_again: "Prenota di nuovo"
+    book_again_pick_slot: "Prenota di nuovo per {{name}}: clicca su uno spazio libero per il prossimo appuntamento."
     payments_stripe_webhook_url: "URL del webhook"
     payments_stripe_webhook_url_hint: "Aggiungi questo URL come endpoint webhook nella dashboard di Stripe in Developers > Webhooks, in ascolto di checkout.session.completed e checkout.session.expired, poi incolla qui sopra il suo segreto di firma. Il webhook è una rete di sicurezza: la pagina di prenotazione controlla con Stripe quando il cliente ritorna e, ogni cinque minuti, una scansione controlla le prenotazioni da cui nessuno è tornato."
     activity: "Attività"

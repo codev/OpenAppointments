@@ -1067,6 +1067,8 @@ sk:
     payments_expired_text: "Termín nebol včas zaplatený a bol uvoľnený. Rezervujte sa prosím znova."
     payments_abandoned_text: "Váš termín bol zrušený a nič sa neúčtovalo."
     payments_book_again: "Rezervovať znova"
+    book_again: "Rezervovať znova"
+    book_again_pick_slot: "Rezervovať znova pre {{name}}: kliknite na voľný termín pre ďalšiu schôdzku."
     payments_stripe_webhook_url: "URL webhooku"
     payments_stripe_webhook_url_hint: "Pridajte túto URL ako koncový bod webhooku v paneli Stripe v časti Developers > Webhooks, s počúvaním udalostí checkout.session.completed a checkout.session.expired, potom vyššie vložte jeho podpisový kľúč. Webhook je poistka: stránka rezervácie sa so Stripe overí, keď sa zákazník vráti, a každých päť minút sa kontrolujú rezervácie, z ktorých sa nikto nevrátil."
     activity: "Aktivita"

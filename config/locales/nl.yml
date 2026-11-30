@@ -1067,6 +1067,8 @@ nl:
     payments_expired_text: "De afspraak is niet op tijd betaald en is vrijgegeven. Boek opnieuw."
     payments_abandoned_text: "Uw afspraak is geannuleerd en er is niets in rekening gebracht."
     payments_book_again: "Opnieuw boeken"
+    book_again: "Opnieuw boeken"
+    book_again_pick_slot: "Opnieuw boeken voor {{name}}: klik op een vrij tijdslot voor de volgende afspraak."
     payments_stripe_webhook_url: "Webhook-URL"
     payments_stripe_webhook_url_hint: "Voeg deze URL toe als webhook-eindpunt in het Stripe Dashboard onder Developers > Webhooks, luisterend naar checkout.session.completed en checkout.session.expired, en plak het ondertekeningsgeheim hierboven. De webhook is een vangnet: de boekingspagina controleert bij Stripe wanneer de klant terugkeert, en elke vijf minuten controleert een sweep boekingen waarvan niemand is teruggekeerd."
     activity: "Activiteit"

@@ -1067,6 +1067,8 @@ ro:
     payments_expired_text: "Programarea nu a fost plătită la timp și a fost eliberată. Vă rugăm să rezervați din nou."
     payments_abandoned_text: "Programarea dumneavoastră a fost anulată și nu s-a taxat nimic."
     payments_book_again: "Rezervă din nou"
+    book_again: "Rezervă din nou"
+    book_again_pick_slot: "Rezervă din nou pentru {{name}}: apasă pe un interval liber pentru următoarea programare."
     payments_stripe_webhook_url: "URL webhook"
     payments_stripe_webhook_url_hint: "Adăugați acest URL ca endpoint webhook în panoul Stripe, la Developers > Webhooks, ascultând checkout.session.completed și checkout.session.expired, apoi lipiți mai sus secretul de semnare. Webhook-ul este o plasă de siguranță: pagina de rezervare verifică la Stripe când clientul revine, iar la fiecare cinci minute o verificare automată examinează rezervările de la care nimeni nu s-a întors."
     activity: "Activitate"

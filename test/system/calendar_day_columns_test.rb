@@ -138,4 +138,25 @@ class CalendarDayColumnsTest < ApplicationSystemTestCase
     assert_selector ".fc-timeGridWeek-view", wait: 10
     assert_no_selector DAY_VIEW
   end
+
+  # FullCalendar fades background events to 30%, too faint to tell closed hours
+  # and breaks from free time; the shade is measured as the grey the colour and
+  # opacity leave over white (255 is white).
+  test "closed hours and breaks are shaded a clearly darker grey than free time" do
+    open_day(@day)
+    shades = page.evaluate_script(<<~JS)
+      (() => {
+        const grey = (el) => {
+          if (!el) return null;
+          const style = getComputedStyle(el);
+          const [r, g, b] = style.backgroundColor.match(/\\d+/g).map(Number);
+          return Math.round(255 - (255 - (r + g + b) / 3) * parseFloat(style.opacity));
+        };
+        return { closed: grey(document.querySelector('#calendar .fc-timegrid-col .fc-bg-event:not(.fc-break)')),
+                 break: grey(document.querySelector('#calendar .fc-timegrid-col .fc-bg-event.fc-break')) };
+      })()
+    JS
+    assert_operator shades["closed"], :<=, 215, "closed hours shade #{shades}"
+    assert_operator shades["break"], :<=, 215, "break shade #{shades}" if shades["break"]
+  end
 end

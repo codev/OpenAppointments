@@ -34,15 +34,22 @@ class AppointmentsController < ApplicationController
   end
 
   # GET /appointments/new?start=&end=&provider_id=&service_id=
+  # GET /appointments/new?from=ID&start=&provider_id= (Book again) copies that
+  # appointment's client, service, length and notes to the slot given, in the
+  # stylist's column clicked (else the same stylist).
   def new
     head :forbidden and return if cannot?(:add, :appointments)
 
-    @appointment = Appointment.new(start_datetime: params[:start].presence, end_datetime: params[:end].presence,
-                                   id_users_provider: params[:provider_id].presence, id_services: params[:service_id].presence)
-    @customer = User.new
-    load_form_data
-    default_service_for_provider
-    default_times
+    if params[:from].present?
+      copy_appointment(Appointment.appointments.find(params[:from]))
+    else
+      @appointment = Appointment.new(start_datetime: params[:start].presence, end_datetime: params[:end].presence,
+                                     id_users_provider: params[:provider_id].presence, id_services: params[:service_id].presence)
+      @customer = User.new
+      load_form_data
+      default_service_for_provider
+      default_times
+    end
     render_form :form
   end
 
@@ -212,6 +219,17 @@ class AppointmentsController < ApplicationController
     @duration = posted_duration
     @customer = User.new(customer.to_h.except("id"))
     @customer.id = customer["id"].presence if customer
+    load_form_data
+  end
+
+  def copy_appointment(source)
+    ensure_event_permission!(source.id_users_provider)
+    provider_id = params[:provider_id].presence || source.id_users_provider
+    ensure_event_permission!(provider_id)
+    @appointment = Appointment.new(start_datetime: params[:start].presence, id_users_provider: provider_id,
+                                   id_services: source.id_services, notes: source.notes)
+    @duration = source.duration_minutes
+    @customer = source.customer || User.new
     load_form_data
   end
 
