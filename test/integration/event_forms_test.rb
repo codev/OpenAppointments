@@ -346,12 +346,16 @@ class EventFormsTest < ActionDispatch::IntegrationTest
 
     get "/unavailabilities/new"
     assert_select "#unavailability-providers input[type=checkbox][checked]", count: 0
+    assert_select "form#unavailability-form.stylist-gated"
     gated.each { |field| assert_select "#unavailability-form #{field}[disabled]", 1, "#{field} should be disabled" }
+    gated.each { |field| assert_select "#unavailability-form .needs-stylist #{field}", 1, "#{field} should sit in a greyed block" unless field == "#save-unavailability" }
+    assert_select "#unavailability-providers.needs-stylist", count: 0
     assert_select "#unavailability-providers input[type=checkbox][disabled]", count: 0
     assert_select "#pick-stylist-hint", text: "Tick at least one stylist to set the time."
     assert_select "#pick-stylist-hint.d-none", count: 0
 
     get "/unavailabilities/new", params: { provider_id: users(:zane).id }
+    assert_select "form#unavailability-form.stylist-gated", count: 0
     gated.each { |field| assert_select "#unavailability-form #{field}[disabled]", 0, "#{field} should be enabled" }
     assert_select "#pick-stylist-hint.d-none"
   end

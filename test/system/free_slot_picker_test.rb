@@ -147,8 +147,10 @@ class FreeSlotPickerTest < ApplicationSystemTestCase
       assert_no_selector "#unavailability-end"
       assert_selector "#save-unavailability[disabled]"
       assert_selector "#unavailability-duration[disabled]"
+      assert_selector "#unavailability-form.stylist-gated"
       check "Zane"
       assert_no_selector "#save-unavailability[disabled]"
+      assert_no_selector "#unavailability-form.stylist-gated"
       fill_in "unavailability-duration", with: "60"
       assert_field "free-date", with: first.strftime("%d/%m/%Y"), wait: 5
       assert_select "free-time", options: [ "Pick a free time" ] + zane_hours.map { |hour| label(hour) }, wait: 5

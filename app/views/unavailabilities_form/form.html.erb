@@ -1,7 +1,7 @@
 <% new_record = @unavailability.new_record? %>
 <turbo-frame id="event">
     <%= form_with url: (new_record ? unavailabilities_path : unavailability_path(@unavailability)), method: (new_record ? :post : :patch),
-                  id: "unavailability-form", class: "event-form" do %>
+                  id: "unavailability-form", class: "event-form#{' stylist-gated' if @gated}" do %>
         <div class="modal-header">
             <h3 class="modal-title"><%= lang(new_record ? 'new_unavailability_title' : 'edit_unavailability_title') %></h3>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -9,7 +9,8 @@
         <div class="modal-body">
             <% if @error %><div class="modal-message alert alert-danger"><%= @error %></div><% end %>
             <%# One provider offered: a fixed name; several: a tick list, one row per ticked provider.
-                With nothing ticked the fields below the list and Save are disabled (event_modal.js). %>
+                With nothing ticked the fields below the list (.needs-stylist) and Save are disabled and
+                the form carries stylist-gated for the switched-off look (event_modal.js). %>
             <div class="mb-3">
                 <label class="form-label"><%= lang(@providers.size == 1 ? 'provider' : 'providers') %> <span class="text-danger">*</span></label>
                 <div id="unavailability-providers" class="d-flex flex-wrap column-gap-4 row-gap-1">
@@ -32,7 +33,7 @@
                     <div class="form-text<%= " d-none" unless @gated %>" id="pick-stylist-hint"><%= lang('unavailability_pick_stylist_first') %></div>
                 <% end %>
             </div>
-            <div class="mb-3">
+            <div class="mb-3 needs-stylist">
                 <label for="unavailability-type" class="form-label"><%= lang('unavailability_type') %></label>
                 <%= select_tag "unavailability[unavailability_type_id]",
                                options_from_collection_for_select(@types, :id, :name, @unavailability.unavailability_type_id),
@@ -41,7 +42,7 @@
             <%# Free slot picker (components/free_slot_picker.js): a day with a time free
                 for every ticked stylist, then one of those times, which sets the start
                 field below. The overlap tick box (above Notes) swaps the list for the start field. %>
-            <div id="free-slot-picker" data-exclude="<%= @unavailability.id %>"
+            <div id="free-slot-picker" class="needs-stylist" data-exclude="<%= @unavailability.id %>"
                  data-providers="#unavailability-providers input" data-duration="#unavailability-duration">
                 <div class="mb-3">
                     <label for="free-date" class="form-label"><%= lang('date') %> <span class="text-danger">*</span></label>
@@ -55,11 +56,11 @@
                     <div class="form-text"><%= lang('free_days_marked_team') %></div>
                 </div>
             </div>
-            <div class="mb-3" id="start-datetime-field">
+            <div class="mb-3 needs-stylist" id="start-datetime-field">
                 <label for="start-datetime" class="form-label"><%= lang('start') %> <span class="text-danger">*</span></label>
                 <%= render "shared/event_datetime", name: "unavailability[start_datetime]", value: @unavailability.start_datetime, id: "start-datetime", disabled: @gated %>
             </div>
-            <div class="mb-3">
+            <div class="mb-3 needs-stylist">
                 <label for="unavailability-duration" class="form-label"><%= lang('duration_minutes') %> <span class="text-danger">*</span></label>
                 <input type="number" id="unavailability-duration" name="unavailability[duration]" class="form-control" min="5" step="5" required
                        value="<%= @duration %>"<%= " disabled" if @gated %>>
@@ -76,11 +77,11 @@
                 </div>
             </div>
             <%# Ticked, the free times list above gives way to the start field (components/free_slot_picker.js). %>
-            <div class="form-check mb-3">
+            <div class="form-check mb-3 needs-stylist">
                 <input type="checkbox" id="allow-overlap" class="form-check-input"<%= " disabled" if @gated %>>
                 <label class="form-check-label" for="allow-overlap"><%= lang('allow_overlap') %></label>
             </div>
-            <div class="mb-3">
+            <div class="mb-3 needs-stylist">
                 <label for="unavailability-notes" class="form-label"><%= lang('notes') %></label>
                 <%= text_area_tag "unavailability[notes]", @unavailability.notes, id: "unavailability-notes", rows: 6, class: "form-control", disabled: @gated %>
             </div>

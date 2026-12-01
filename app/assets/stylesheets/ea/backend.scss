@@ -254,6 +254,26 @@ body .modal.full-screen .modal-push {
 
 /* Appointment dialog date picker: a dot under the days with a free slot for
    the length; working days without one in a mid grey, closed days lighter. */
+/* Busy time dialog before a stylist is ticked: the gated fields look switched
+   off (the plain disabled look above is for read-only text). */
+#unavailability-form.stylist-gated .needs-stylist {
+    opacity: 0.5;
+}
+
+#unavailability-form.stylist-gated .needs-stylist .form-control,
+#unavailability-form.stylist-gated .needs-stylist .form-select {
+    background-color: var(--bs-secondary-bg);
+    border-color: var(--bs-border-color);
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    cursor: not-allowed;
+}
+
+#unavailability-form.stylist-gated .needs-stylist .form-check-input,
+#unavailability-form.stylist-gated #save-unavailability {
+    cursor: not-allowed;
+}
+
 #free-slot-picker .flatpickr-day.free-day {
     font-weight: 600;
 }

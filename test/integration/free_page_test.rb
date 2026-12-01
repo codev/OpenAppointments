@@ -69,7 +69,8 @@ class FreePageTest < ActionDispatch::IntegrationTest
       assert_select "#free-to[value='2026-07-23'][form=day-filter]"
       # Reset sits at the left like Today on List, faded while the window is shown; the dates sit in the centre.
       assert_select ".calendar-header > div:first-child #free-reset.btn.btn-primary.disabled[href='/free'][title=?]", "Back to the booking window"
-      assert_select ".calendar-header .text-md-center #free-range #free-from"
+      assert_select ".calendar-header > .col-md-2:first-child #free-reset"
+      assert_select ".calendar-header > .col-md-8.text-md-center #free-range #free-from"
       assert_no_match(/Free for appointments from/, response.body)
 
       get "/free", params: { from: "2026-07-21", to: "2026-07-23" }

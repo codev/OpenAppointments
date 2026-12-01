@@ -114,6 +114,7 @@ App.Components.EventModal = (function () {
         }
         const none = !$boxes.filter(':checked').length;
         $(GATED_BY_STYLIST).prop('disabled', none);
+        $('#unavailability-form').toggleClass('stylist-gated', none);
         $('#pick-stylist-hint').toggleClass('d-none', !none);
     }
 
