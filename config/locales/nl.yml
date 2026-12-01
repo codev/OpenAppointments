@@ -1113,3 +1113,6 @@ nl:
     free_to: "Tot"
     free_reset_hint: "Terug naar de boekingsperiode"
     print_free_title: "Vrij voor afspraken"
+    free_days_marked_team: "Dagen met een tijd die vrij is voor iedereen die is aangevinkt, zijn gemarkeerd."
+    allow_overlap: "Overlap met bestaande afspraken toestaan"
+    unavailability_pick_stylist_first: "Vink minstens één stylist aan om de tijd in te stellen."

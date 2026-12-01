@@ -1113,3 +1113,6 @@ da:
     free_to: "Til"
     free_reset_hint: "Tilbage til bookingperioden"
     print_free_title: "Ledigt til aftaler"
+    free_days_marked_team: "Dage med et tidspunkt, der er frit for alle afkrydsede, er markeret."
+    allow_overlap: "Tillad overlap med eksisterende aftaler"
+    unavailability_pick_stylist_first: "Afkryds mindst én stylist for at vælge tidspunktet."

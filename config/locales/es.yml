@@ -1113,3 +1113,6 @@ es:
     free_to: "Hasta"
     free_reset_hint: "Volver al periodo de reservas"
     print_free_title: "Libre para citas"
+    free_days_marked_team: "Se marcan los días con una hora libre para todos los marcados."
+    allow_overlap: "Permitir solaparse con citas existentes"
+    unavailability_pick_stylist_first: "Marque al menos un estilista para fijar la hora."

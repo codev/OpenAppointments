@@ -1113,3 +1113,6 @@ sk:
     free_to: "Do"
     free_reset_hint: "Späť na okno rezervácií"
     print_free_title: "Voľné termíny"
+    free_days_marked_team: "Označené sú dni s časom voľným pre všetkých zaškrtnutých."
+    allow_overlap: "Povoliť prekrývanie s existujúcimi termínmi"
+    unavailability_pick_stylist_first: "Zaškrtnite aspoň jedného kaderníka pre nastavenie času."

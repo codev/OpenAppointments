@@ -106,7 +106,8 @@
                         <%# Free slot picker (components/free_slot_picker.js): a day with a
                             gap for the length, then one of its free start times, which sets
                             the start field below. Other time shows the start field instead. %>
-                        <div id="free-slot-picker" data-exclude="<%= @appointment.id %>">
+                        <div id="free-slot-picker" data-exclude="<%= @appointment.id %>"
+                             data-providers="#select-provider" data-duration="#appointment-duration" data-service="#select-service">
                             <div class="mb-3">
                                 <label for="free-date" class="form-label"><%= lang('date') %> <span class="text-danger">*</span></label>
                                 <input type="text" id="free-date" class="form-control" autocomplete="off">

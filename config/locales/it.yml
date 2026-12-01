@@ -1113,3 +1113,6 @@ it:
     free_to: "Al"
     free_reset_hint: "Torna alla finestra di prenotazione"
     print_free_title: "Libero per appuntamenti"
+    free_days_marked_team: "Sono segnati i giorni con un orario libero per tutti i selezionati."
+    allow_overlap: "Consenti la sovrapposizione con appuntamenti esistenti"
+    unavailability_pick_stylist_first: "Seleziona almeno un parrucchiere per impostare l'orario."

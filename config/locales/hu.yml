@@ -1113,3 +1113,6 @@ hu:
     free_to: "Eddig"
     free_reset_hint: "Vissza a foglalási ablakhoz"
     print_free_title: "Szabad időpontok"
+    free_days_marked_team: "Azok a napok vannak megjelölve, amikor minden bejelölt személy szabad."
+    allow_overlap: "Átfedés engedélyezése meglévő időpontokkal"
+    unavailability_pick_stylist_first: "Jelöljön be legalább egy fodrászt az időpont megadásához."

@@ -1,10 +1,15 @@
 /**
- * Free slot picker in the appointment dialog. A date picker marks the days on
- * which the stylist has a gap for the length (GET appointments/free?month=),
- * and the Free times select lists the free start times of the chosen day
- * (GET appointments/free?date=). A chosen time sets the start field, which
- * stays hidden unless Other time is picked. The stylist, service and length
- * fields drive the lookup; the appointment being edited keeps its own slot.
+ * Free slot picker in the appointment and busy time dialogs. A date picker
+ * marks the days on which the stylists have a gap for the length (GET
+ * appointments/free?month=), and the Free times select lists the free start
+ * times of the chosen day (GET appointments/free?date=). A chosen time sets
+ * the start field, which stays hidden unless Other time is picked or, in the
+ * busy time dialog, the overlap box (#allow-overlap) is ticked: that swaps
+ * the list for the start field and takes the place of Other time. The
+ * #free-slot-picker element names the fields driving the lookup in data
+ * attributes: data-providers (a select, or tick boxes and hidden inputs; a
+ * time counts when every stylist is free), data-duration and, for the
+ * appointment dialog, data-service. The event being edited keeps its own slot.
  */
 App.Components.FreeSlotPicker = (function () {
     const OTHER = 'other';
@@ -20,6 +25,20 @@ App.Components.FreeSlotPicker = (function () {
 
     const $time = () => $('#free-time');
     const $start = () => $('#start-datetime');
+    const $overlap = () => $('#allow-overlap');
+    const overlapBox = () => $overlap().length > 0;
+    const config = (name) => $('#free-slot-picker').data(name) || '';
+
+    // The ids of the stylists in the lookup: the select's value, or the ticked
+    // boxes and hidden inputs.
+    function providerIds() {
+        return $(config('providers')).not(':checkbox:not(:checked)').map((index, field) => $(field).val()).get().filter(Boolean);
+    }
+
+    // The fields whose change redraws the marks and the times.
+    function watched() {
+        return [config('providers'), config('service'), config('duration')].filter(Boolean).join(', ');
+    }
 
     function isoDate(date) {
         return [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-');
@@ -51,17 +70,18 @@ App.Components.FreeSlotPicker = (function () {
     }
 
     function lookupParams(extra) {
-        return new URLSearchParams({
-            provider_id: $('#select-provider').val() || '',
-            service_id: $('#select-service').val() || '',
-            duration: $('#appointment-duration').val() || '',
-            exclude: $('#free-slot-picker').data('exclude') || '',
+        const params = new URLSearchParams({
+            service_id: $(config('service')).val() || '',
+            duration: $(config('duration')).val() || '',
+            exclude: config('exclude'),
             ...extra,
         });
+        providerIds().forEach((id) => params.append('provider_ids[]', id));
+        return params;
     }
 
     function fetchFree(extra) {
-        if (!$('#select-provider').val() || !$('#appointment-duration').val()) {
+        if (!providerIds().length || !$(config('duration')).val()) {
             return $.Deferred().reject().promise();
         }
 
@@ -109,6 +129,15 @@ App.Components.FreeSlotPicker = (function () {
         $('#start-datetime-field').toggleClass('d-none', !show);
     }
 
+    // The overlap box on: the start field for any time, the list hidden and
+    // not required. Off: the list back in charge.
+    function setOverlap(on) {
+        $overlap().prop('checked', on);
+        $('#free-time-field').toggleClass('d-none', on);
+        $time().prop('required', !on);
+        showStartField(on);
+    }
+
     function setStart(date, hour) {
         const [hours, minutes] = hour.split(':').map(Number);
         const start = localDate(date);
@@ -122,21 +151,34 @@ App.Components.FreeSlotPicker = (function () {
 
     // The day's free times, with the start kept selected when it is one of them.
     // A start that is not a free time (off the step, a clash) stays in view as
-    // Other time, as does whatever was typed once Other time was picked.
+    // Other time or, when editing a busy time, with the overlap box ticked, as
+    // does whatever was typed once either was chosen. A new busy time never
+    // opens ticked: its default start just gives way to the list.
     function renderHours(date, hours) {
         const $select = $time().empty();
         const start = currentStart();
 
         $('<option/>', {value: '', text: hours.length ? lang('pick_a_free_time') : lang('no_free_times_on_day')}).appendTo($select);
         hours.forEach((hour) => $('<option/>', {value: hour, text: timeLabel(date, hour)}).appendTo($select));
-        $('<option/>', {value: OTHER, text: lang('other_time')}).appendTo($select);
+        if (!overlapBox()) {
+            $('<option/>', {value: OTHER, text: lang('other_time')}).appendTo($select);
+        }
 
-        if ($select.data('other') === true) {
+        if (overlapBox() && $overlap().is(':checked')) {
+            $select.val('');
+        } else if ($select.data('other') === true) {
             $select.val(OTHER);
             showStartField(true);
         } else if (start && start.date === date && hours.includes(start.time)) {
             $select.val(start.time);
             showStartField(false);
+        } else if (start && start.date === date && overlapBox()) {
+            if (config('exclude')) {
+                setOverlap(true);
+            } else {
+                $select.val('');
+                clearStart();
+            }
         } else if (start && start.date === date) {
             $select.val(OTHER).data('other', true);
             showStartField(true);
@@ -182,19 +224,28 @@ App.Components.FreeSlotPicker = (function () {
         });
     }
 
-    // The stylist, service or length changed: the marks and the day's times follow.
+    // The stylists, service or length changed: the marks and the day's times
+    // follow; with no day picked yet the picker lands on the first free day.
     function refresh() {
         clearTimeout(refreshTimeout);
         refreshTimeout = setTimeout(() => {
             if (!picker) {
                 return;
             }
-            loadDays(picker.currentYear, picker.currentMonth);
             const date = selectedDate();
             if (date) {
+                loadDays(picker.currentYear, picker.currentMonth);
                 loadHours(date);
+            } else {
+                jumpToFirstFreeDay(picker.currentYear, picker.currentMonth, MONTHS_AHEAD);
             }
         }, REFRESH_DELAY);
+    }
+
+    function onFieldChange(event) {
+        if (picker && $(event.target).is(watched())) {
+            refresh();
+        }
     }
 
     function onTimeChange() {
@@ -212,6 +263,20 @@ App.Components.FreeSlotPicker = (function () {
             setStart(date, value);
         } else {
             clearStart();
+        }
+    }
+
+    // Unticking the box hands the time back to the list: the start is cleared
+    // so the day's times are offered afresh.
+    function onOverlapChange() {
+        const on = $overlap().is(':checked');
+        setOverlap(on);
+        if (!on) {
+            clearStart();
+            const date = selectedDate();
+            if (date) {
+                loadHours(date);
+            }
         }
     }
 
@@ -234,6 +299,9 @@ App.Components.FreeSlotPicker = (function () {
         days = {free: new Set(), full: new Set()};
         loadedMonth = '';
         $time().data('other', false);
+        if (overlapBox()) {
+            setOverlap(false);
+        }
 
         App.Utils.UI.initializeDatePicker($date, {
             allowInput: false,
@@ -249,9 +317,13 @@ App.Components.FreeSlotPicker = (function () {
         const now = today();
 
         if (start && localDate(start.date) < now) {
-            // A past start (editing an old appointment) is only reachable as Other time.
-            $time().val(OTHER).data('other', true);
-            showStartField(true);
+            // A past start (editing an old event) is only reachable as Other time or with overlap allowed.
+            if (overlapBox()) {
+                setOverlap(true);
+            } else {
+                $time().val(OTHER).data('other', true);
+                showStartField(true);
+            }
             loadDays(now.getFullYear(), now.getMonth());
         } else if (start) {
             picker.setDate(localDate(start.date), false);
@@ -266,8 +338,8 @@ App.Components.FreeSlotPicker = (function () {
 
     App.once('free-slot-picker', () => {
         $(document).on('change', '#free-time', onTimeChange);
-        $(document).on('change', '#select-service, #select-provider', refresh);
-        $(document).on('input', '#appointment-duration', refresh);
+        $(document).on('change', '#allow-overlap', onOverlapChange);
+        $(document).on('change input', '.event-form', onFieldChange);
     });
 
     return {initialize};

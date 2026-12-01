@@ -1113,3 +1113,6 @@ sq:
     free_to: "Deri"
     free_reset_hint: "Kthehu te dritarja e rezervimeve"
     print_free_title: "Të lira për takime"
+    free_days_marked_team: "Shënohen ditët me një orë të lirë për të gjithë të zgjedhurit."
+    allow_overlap: "Lejo mbivendosjen me takimet ekzistuese"
+    unavailability_pick_stylist_first: "Zgjidhni të paktën një stilist për të caktuar orën."

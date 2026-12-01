@@ -1113,3 +1113,6 @@ ja:
     free_to: "終了日"
     free_reset_hint: "予約受付期間に戻す"
     print_free_title: "予約可能な空き"
+    free_days_marked_team: "選択した全員が空いている時間のある日に印が付きます。"
+    allow_overlap: "既存の予約との重複を許可する"
+    unavailability_pick_stylist_first: "時間を設定するにはスタイリストを1人以上選んでください。"

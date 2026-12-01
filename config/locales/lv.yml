@@ -1113,3 +1113,6 @@ lv:
     free_to: "Līdz"
     free_reset_hint: "Atpakaļ uz pierakstu periodu"
     print_free_title: "Brīvs pierakstiem"
+    free_days_marked_team: "Atzīmētas dienas ar laiku, kas ir brīvs visiem atzīmētajiem."
+    allow_overlap: "Atļaut pārklāšanos ar esošajiem pierakstiem"
+    unavailability_pick_stylist_first: "Atzīmējiet vismaz vienu stilistu, lai iestatītu laiku."

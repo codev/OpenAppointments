@@ -1113,3 +1113,6 @@ et:
     free_to: "Kuni"
     free_reset_hint: "Tagasi broneerimisperioodi juurde"
     print_free_title: "Vaba kohtumisteks"
+    free_days_marked_team: "Märgitud on päevad, mil kõigil valitutel on vaba aeg."
+    allow_overlap: "Luba kattumine olemasolevate kohtumistega"
+    unavailability_pick_stylist_first: "Aja määramiseks märkige vähemalt üks stilist."

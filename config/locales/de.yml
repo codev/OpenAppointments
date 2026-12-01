@@ -1113,3 +1113,6 @@ de:
     free_to: "Bis"
     free_reset_hint: "Zurück zum Buchungszeitraum"
     print_free_title: "Frei für Termine"
+    free_days_marked_team: "Tage mit einer für alle Angekreuzten freien Zeit sind markiert."
+    allow_overlap: "Überschneidung mit bestehenden Terminen erlauben"
+    unavailability_pick_stylist_first: "Mindestens eine Stylistin oder einen Stylisten ankreuzen, um die Zeit festzulegen."

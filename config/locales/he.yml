@@ -1113,3 +1113,6 @@ he:
     free_to: "עד תאריך"
     free_reset_hint: "חזרה לחלון ההזמנות"
     print_free_title: "פנוי לפגישות"
+    free_days_marked_team: "מסומנים ימים עם שעה פנויה לכל מי שסומן."
+    allow_overlap: "אפשר חפיפה עם פגישות קיימות"
+    unavailability_pick_stylist_first: "סמנו לפחות מעצב שיער אחד כדי לקבוע את השעה."

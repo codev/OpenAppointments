@@ -53,41 +53,31 @@ class AppointmentsController < ApplicationController
     render_form :form
   end
 
-  # GET /appointments/free?provider_id=&service_id=&duration=&exclude=&month=YYYY-MM
-  # GET /appointments/free?provider_id=&service_id=&duration=&exclude=&date=YYYY-MM-DD
-  # The dialog's free slot lookup, from the stylist's diary alone (no public
-  # notice or future booking limits). A month answers { free: [dates with a gap
-  # for the length], full: [working days without one] }, past and closed days
-  # left out; a date answers { hours: ["HH:MM", ...] }. The service gives the
-  # step between start times; exclude is the appointment being edited.
+  # GET /appointments/free?provider_ids[]=&service_id=&duration=&exclude=&month=YYYY-MM
+  # GET /appointments/free?provider_ids[]=&service_id=&duration=&exclude=&date=YYYY-MM-DD
+  # The event dialogs' free slot lookup, from the stylists' diaries alone (no
+  # public notice or future booking limits). With several stylists a time counts
+  # when every one of them is free. A month answers { free: [dates with a common
+  # gap for the length], full: [days they all work without one] }, past and
+  # closed days left out; a date answers { hours: ["HH:MM", ...] }. The service
+  # gives the step between start times; exclude is the event being edited (a
+  # team busy time's whole group).
   def free
     head :forbidden and return if cannot?(:add, :appointments)
-    ensure_event_permission!(params[:provider_id])
 
-    provider = User.providers.find(params[:provider_id])
+    provider_ids = Array(params[:provider_ids]).reject(&:blank?)
     duration = params[:duration].to_i
-    head :bad_request and return unless duration.positive?
+    head :bad_request and return if provider_ids.empty? || !duration.positive?
 
+    provider_ids.each { |provider_id| ensure_event_permission!(provider_id) }
+    providers = User.providers.find(provider_ids)
     interval = Service.find_by(id: params[:service_id])&.slot_interval.to_i
-    lookup = { interval: interval.positive? ? interval : 15, exclude_appointment_id: params[:exclude].presence }
-    engine = Availability::Engine.new
+    lookup = FreeSlotLookup.new(providers, duration, interval: interval.positive? ? interval : 15, exclude: params[:exclude].presence)
 
     if params[:month].present?
-      first = Date.strptime(params[:month], "%Y-%m")
-      last = first.end_of_month
-      engine.preload([ provider ], first, last)
-      free, full = [], []
-      (first..last).each do |day|
-        next if day < BookingWindows.business_today
-
-        date = day.strftime("%Y-%m-%d")
-        next unless engine.working?(date, provider)
-
-        (engine.free_hours(date, provider, duration, **lookup).any? ? free : full) << date
-      end
-      render json: { free: free, full: full }
+      render json: lookup.days(Date.strptime(params[:month], "%Y-%m"))
     elsif params[:date].present?
-      render json: { hours: engine.free_hours(params[:date], provider, duration, **lookup) }
+      render json: { hours: lookup.hours(params[:date]) }
     else
       head :bad_request
     end

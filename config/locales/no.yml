@@ -1113,3 +1113,6 @@
     free_to: "Til"
     free_reset_hint: "Tilbake til bestillingsperioden"
     print_free_title: "Ledig for avtaler"
+    free_days_marked_team: "Dager med et tidspunkt som er ledig for alle avkryssede er markert."
+    allow_overlap: "Tillat overlapping med eksisterende avtaler"
+    unavailability_pick_stylist_first: "Kryss av minst én stylist for å angi tidspunktet."
