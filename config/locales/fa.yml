@@ -1113,3 +1113,6 @@ fa:
     free_to: "تا"
     free_reset_hint: "بازگشت به بازه رزرو"
     print_free_title: "آزاد برای قرار ملاقات"
+    free_days_marked_team: "روزهایی که زمانی برای همه انتخاب‌شده‌ها آزاد است مشخص شده‌اند."
+    allow_overlap: "اجازه همپوشانی با قرارهای موجود"
+    unavailability_pick_stylist_first: "برای تعیین زمان دست‌کم یک آرایشگر را انتخاب کنید."

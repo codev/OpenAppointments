@@ -255,7 +255,7 @@ class EventFormsTest < ActionDispatch::IntegrationTest
     travel_to Time.utc(2026, 8, 1, 12, 5) do
       get "/unavailabilities/new", params: { provider_id: users(:zane).id }
       assert_response :success
-      value = css_select("#unavailability-start").first["value"]
+      value = css_select("#unavailability-form #start-datetime").first["value"]
       assert_match(/14:00|2:00 pm/i, value, "expected the London hour after 13:05, got #{value}")
     end
   ensure
@@ -268,10 +268,12 @@ class EventFormsTest < ActionDispatch::IntegrationTest
     assert_select "form#unavailability-form[action='/unavailabilities']"
     # Zane is the only stylist offering a service, so the form names them without a tick list.
     assert_select "#unavailability-providers input[type=hidden][value=?]", users(:zane).id.to_s
-    assert_select "#unavailability-start[value='22/07/2026 12:00 pm']"
+    assert_select "#unavailability-form #start-datetime[value='22/07/2026 12:00 pm']"
+    assert_select "#unavailability-form #unavailability-duration[value='60']"
+    assert_select "#unavailability-end", count: 0
 
     post "/unavailabilities", params: { unavailability: { id_users_provider: users(:zane).id, start_datetime: "22/07/2026 12:00 pm",
-                                                          end_datetime: "22/07/2026 1:00 pm", notes: "Dentist" } }
+                                                          duration: 60, notes: "Dentist" } }
     assert_response :success
     assert_equal I18n.t("ea.unavailability_saved"), saved_marker["data-message"]
     block = Appointment.unavailabilities.find_by!(notes: "Dentist")
@@ -279,8 +281,10 @@ class EventFormsTest < ActionDispatch::IntegrationTest
 
     get "/unavailabilities/#{block.id}/edit"
     assert_select "form#unavailability-form[action=?]", "/unavailabilities/#{block.id}"
+    assert_select "#unavailability-duration[value='60']"
+    assert_select "#free-slot-picker[data-exclude=?]", block.id.to_s
     patch "/unavailabilities/#{block.id}", params: { unavailability: { id_users_provider: users(:zane).id, start_datetime: "2026-07-22 12:00:00",
-                                                                        end_datetime: "2026-07-22 14:00:00", notes: "Dentist" } }
+                                                                        duration: 120, notes: "Dentist" } }
     assert_equal "2026-07-22 14:00", block.reload.end_datetime.strftime("%F %H:%M")
 
     delete "/unavailabilities/#{block.id}"
@@ -308,6 +312,54 @@ class EventFormsTest < ActionDispatch::IntegrationTest
     assert_select "#delete-unavailability", count: 0
   end
 
+  # The free slot picker (components/free_slot_picker.js) follows the ticked
+  # stylists and the length; the end field is gone.
+  test "the busy time form carries the free slot picker and a length instead of an end" do
+    linked_provider("Other")
+    login_admin
+    get "/unavailabilities/new", params: { provider_id: users(:zane).id }
+    assert_select "#unavailability-form #free-slot-picker[data-providers='#unavailability-providers input'][data-duration='#unavailability-duration']"
+    assert_select "#unavailability-form #free-slot-picker[data-service]", count: 0
+    assert_select "#unavailability-form #free-date"
+    assert_select "#unavailability-form #free-time-field #free-time option", text: "Pick a free time"
+    assert_select "#unavailability-form #free-time option[value=other]", count: 0
+    assert_select "#unavailability-form #free-time-field .form-text", text: "Days with a time free for everyone ticked are marked."
+    assert_select "#unavailability-form #free-slot-picker #allow-overlap", count: 0
+    assert_select "#unavailability-form .form-check #allow-overlap[type=checkbox]"
+    assert_equal %w[allow-overlap unavailability-notes], css_select("#unavailability-form #allow-overlap, #unavailability-form #unavailability-notes").map { |node| node["id"] }
+    assert_select "#unavailability-form #allow-overlap[checked]", count: 0
+    assert_select "#unavailability-form label[for=allow-overlap]", text: "Allow overlapping with existing appointments"
+    assert_select "#unavailability-form #pick-stylist-hint.d-none", text: "Tick at least one stylist to set the time."
+    assert_select "#unavailability-form #start-datetime-field #start-datetime[name='unavailability[start_datetime]']"
+    assert_select "#unavailability-form label[for=unavailability-duration]", text: /Duration \(Minutes\)/
+    assert_select "#unavailability-form #unavailability-duration[name='unavailability[duration]'][value='30']"
+    assert_select "#unavailability-form input[name='unavailability[end_datetime]']", count: 0
+  end
+
+  # With a tick list and nothing ticked, the time fields, notes and Save are
+  # disabled (event_modal.js enables them on the first tick).
+  test "a busy time form with no stylist ticked disables the other fields and Save" do
+    linked_provider("Other")
+    login_admin
+    gated = %w[#unavailability-type #free-date #free-time #allow-overlap #start-datetime #unavailability-duration #unavailability-notes
+               #save-unavailability]
+
+    get "/unavailabilities/new"
+    assert_select "#unavailability-providers input[type=checkbox][checked]", count: 0
+    assert_select "form#unavailability-form.stylist-gated"
+    gated.each { |field| assert_select "#unavailability-form #{field}[disabled]", 1, "#{field} should be disabled" }
+    gated.each { |field| assert_select "#unavailability-form .needs-stylist #{field}", 1, "#{field} should sit in a greyed block" unless field == "#save-unavailability" }
+    assert_select "#unavailability-providers.needs-stylist", count: 0
+    assert_select "#unavailability-providers input[type=checkbox][disabled]", count: 0
+    assert_select "#pick-stylist-hint", text: "Tick at least one stylist to set the time."
+    assert_select "#pick-stylist-hint.d-none", count: 0
+
+    get "/unavailabilities/new", params: { provider_id: users(:zane).id }
+    assert_select "form#unavailability-form.stylist-gated", count: 0
+    gated.each { |field| assert_select "#unavailability-form #{field}[disabled]", 0, "#{field} should be enabled" }
+    assert_select "#pick-stylist-hint.d-none"
+  end
+
   test "a stylist's busy time form names only themselves" do
     linked_provider("Other")
     login_provider
@@ -322,7 +374,7 @@ class EventFormsTest < ActionDispatch::IntegrationTest
     third = linked_provider("Third")
     login_admin
     post "/unavailabilities", params: { unavailability: { provider_ids: [ users(:zane).id, other.id ], unavailability_type_id: unavailability_types(:meeting).id,
-                                                          start_datetime: "22/07/2026 12:00 pm", end_datetime: "22/07/2026 1:00 pm", notes: "Team" } }
+                                                          start_datetime: "22/07/2026 12:00 pm", duration: 60, notes: "Team" } }
     assert_response :success
     assert_equal I18n.t("ea.unavailability_saved"), saved_marker["data-message"]
     rows = Appointment.unavailabilities.where(notes: "Team")
@@ -339,7 +391,7 @@ class EventFormsTest < ActionDispatch::IntegrationTest
                   I18n.t("ea.delete_unavailability_group").sub("{{count}}", "2")
 
     patch "/unavailabilities/#{zane_row.id}", params: { unavailability: { provider_ids: [ other.id, third.id ], unavailability_type_id: unavailability_types(:leave).id,
-                                                                           start_datetime: "2026-07-22 12:00:00", end_datetime: "2026-07-22 14:00:00", notes: "Team" } }
+                                                                           start_datetime: "2026-07-22 12:00:00", duration: 120, notes: "Team" } }
     assert_response :success
     assert_not Appointment.exists?(zane_row.id)
     rows = Appointment.unavailabilities.where(notes: "Team")
@@ -365,7 +417,7 @@ class EventFormsTest < ActionDispatch::IntegrationTest
     assert_select "form#delete-unavailability[data-turbo-confirm=?]", I18n.t("ea.delete_record_prompt")
 
     patch "/unavailabilities/#{mine.id}", params: { unavailability: { provider_ids: [ users(:zane).id ], start_datetime: "2026-07-22 12:00:00",
-                                                                       end_datetime: "2026-07-22 14:00:00", notes: "Team" } }
+                                                                       duration: 120, notes: "Team" } }
     assert_response :success
     assert_equal "14:00", mine.reload.end_datetime.strftime("%H:%M")
     assert_equal "13:00", theirs.reload.end_datetime.strftime("%H:%M")
@@ -378,14 +430,14 @@ class EventFormsTest < ActionDispatch::IntegrationTest
 
   test "a busy time with no stylist ticked re-renders the form" do
     login_admin
-    post "/unavailabilities", params: { unavailability: { provider_ids: [ "" ], start_datetime: "2026-07-22 12:00:00", end_datetime: "2026-07-22 13:00:00" } }
+    post "/unavailabilities", params: { unavailability: { provider_ids: [ "" ], start_datetime: "2026-07-22 12:00:00", duration: 60 } }
     assert_response :unprocessable_entity
     assert_select "form#unavailability-form .modal-message"
   end
 
   test "an unparseable time re-renders the form; another provider's event is forbidden" do
     login_admin
-    post "/unavailabilities", params: { unavailability: { id_users_provider: users(:zane).id, start_datetime: "yesterday", end_datetime: "later" } }
+    post "/unavailabilities", params: { unavailability: { id_users_provider: users(:zane).id, start_datetime: "yesterday", duration: 60 } }
     assert_response :unprocessable_entity
     assert_select "form#unavailability-form .modal-message", text: "yesterday: #{I18n.t('ea.invalid_datetime')}"
     I18n.available_locales.each do |locale|
@@ -394,7 +446,7 @@ class EventFormsTest < ActionDispatch::IntegrationTest
 
     login_provider
     other = User.create!(name: "Other", email: "other@example.org", role: users(:zane).role)
-    post "/unavailabilities", params: { unavailability: { id_users_provider: other.id, start_datetime: "2026-07-22 12:00:00", end_datetime: "2026-07-22 13:00:00" } }
+    post "/unavailabilities", params: { unavailability: { id_users_provider: other.id, start_datetime: "2026-07-22 12:00:00", duration: 60 } }
     assert_response :forbidden
     get "/appointments/#{appointments(:upcoming).id}/edit"
     assert_response :success

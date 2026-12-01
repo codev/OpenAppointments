@@ -1113,3 +1113,6 @@ bs:
     free_to: "Do"
     free_reset_hint: "Nazad na period rezervacije"
     print_free_title: "Slobodno za termine"
+    free_days_marked_team: "Označeni su dani s vremenom slobodnim za sve označene."
+    allow_overlap: "Dozvoli preklapanje s postojećim terminima"
+    unavailability_pick_stylist_first: "Označite najmanje jednog frizera da postavite vrijeme."

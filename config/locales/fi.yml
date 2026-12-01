@@ -1113,3 +1113,6 @@ fi:
     free_to: "Asti"
     free_reset_hint: "Takaisin varausikkunaan"
     print_free_title: "Vapaat ajat varauksille"
+    free_days_marked_team: "Päivät, joina kaikilla valituilla on vapaa aika, on merkitty."
+    allow_overlap: "Salli päällekkäisyys olemassa olevien varausten kanssa"
+    unavailability_pick_stylist_first: "Valitse vähintään yksi kampaaja asettaaksesi ajan."

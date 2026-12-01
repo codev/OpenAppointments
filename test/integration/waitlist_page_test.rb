@@ -23,7 +23,7 @@ class WaitlistPageTest < ActionDispatch::IntegrationTest
   test "the list shows the live signups" do
     login_admin
 
-    chosen = WaitlistEntry.create!(name: "Chosen Person", email: "chosen@example.org", phone: "07700900001",
+    chosen = WaitlistEntry.create!(name: "Chosen Person", email: "chosen@example.org",
                                    service: services(:haircut), provider: users(:zane), notices_sent: 2)
     WaitlistEntry.create!(name: "Any Person", email: "any@example.org", service: services(:group_session))
     WaitlistEntry.create!(name: "Gone Person", email: "gone@example.org", service: services(:haircut), expires_at: 1.minute.ago)

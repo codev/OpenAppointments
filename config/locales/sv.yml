@@ -1113,3 +1113,6 @@ sv:
     free_to: "Till"
     free_reset_hint: "Tillbaka till bokningsfönstret"
     print_free_title: "Lediga tider"
+    free_days_marked_team: "Dagar med en tid som är ledig för alla ikryssade är markerade."
+    allow_overlap: "Tillåt överlappning med befintliga bokningar"
+    unavailability_pick_stylist_first: "Kryssa i minst en frisör för att ange tiden."

@@ -1113,3 +1113,6 @@ mr:
     free_to: "पर्यंत"
     free_reset_hint: "बुकिंग कालावधीकडे परत जा"
     print_free_title: "भेटींसाठी मोकळे"
+    free_days_marked_team: "निवडलेल्या सर्वांसाठी मोकळा वेळ असलेले दिवस चिन्हांकित आहेत."
+    allow_overlap: "विद्यमान भेटींसह ओव्हरलॅपला परवानगी द्या"
+    unavailability_pick_stylist_first: "वेळ ठरवण्यासाठी किमान एक स्टायलिस्ट निवडा."

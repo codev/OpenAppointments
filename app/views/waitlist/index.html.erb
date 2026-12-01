@@ -25,7 +25,7 @@
                     <% @entries.each do |entry| %>
                         <tr>
                             <td><%= entry.name %></td>
-                            <td><%= [ entry.email, entry.phone.presence ].compact.join(", ") %></td>
+                            <td><%= entry.email %></td>
                             <td><%= entry.service.name %></td>
                             <td><%= entry.provider&.name || lang('any_provider') %></td>
                             <td class="text-nowrap"><%= display_datetime(entry.created_at) %></td>

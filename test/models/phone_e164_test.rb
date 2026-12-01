@@ -11,11 +11,6 @@ class PhoneE164Test < ActiveSupport::TestCase
     assert_equal [ nil, "+447700900125" ], [ user.reload.phone_number, user.mobile_number ]
   end
 
-  test "a waiting list signup's phone is stored in E.164" do
-    entry = WaitlistEntry.create!(service: services(:haircut), name: "Wait", email: "w@example.org", phone: "07700 900126")
-    assert_equal "+447700900126", entry.reload.phone
-  end
-
   test "the phone lookup matches either number exactly, using the indexes" do
     users(:jx).update!(phone_number: "07700 900123")
     partner = User.create!(name: "Partner", mobile_number: "07700900123", role: roles(:customer))

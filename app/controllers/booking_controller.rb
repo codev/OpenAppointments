@@ -98,7 +98,7 @@ class BookingController < ApplicationController
     return head :bad_request unless @reachable.include?("time")
 
     @step = "time"
-    signup = params.fetch(:waitlist, {}).permit(:name, :email, :phone).to_h
+    signup = params.fetch(:waitlist, {}).permit(:name, :email).to_h
     @waitlist_notice, @waitlist_alert = waitlist_signup(signup)
     render :index
   end
@@ -429,7 +429,9 @@ class BookingController < ApplicationController
   def waitlist_signup(signup)
     return [ helpers.lang("fields_are_required"), "danger" ] if signup["name"].blank? || signup["email"].blank?
     return [ helpers.lang("invalid_email"), "danger" ] unless signup["email"].match?(URI::MailTo::EMAIL_REGEXP)
-    return [ helpers.lang("waitlist_already_joined"), "warning" ] if WaitlistEntry.live.exists?(email: signup["email"], service_id: @service_id)
+    if WaitlistEntry.live.where("LOWER(email) = ?", signup["email"].downcase).exists?(service_id: @service_id)
+      return [ helpers.lang("waitlist_already_joined"), "warning" ]
+    end
 
     provider_id = @provider_id == BookingPayloads::ANY_PROVIDER ? nil : @provider_id
     WaitlistEntry.create!(signup.merge(service_id: @service_id, provider_id: provider_id))

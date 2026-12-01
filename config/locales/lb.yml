@@ -1113,3 +1113,6 @@ lb:
     free_to: "Bis"
     free_reset_hint: "Zréck zum Reservatiounsfenster"
     print_free_title: "Fräi fir Rendez-vousen"
+    free_days_marked_team: "Deeg mat enger Zäit fräi fir all Ugekräizten si markéiert."
+    allow_overlap: "Iwwerlappung mat bestoende Rendez-vousen erlaben"
+    unavailability_pick_stylist_first: "Mindestens een Stylist ukräizen, fir d'Zäit festzeleeën."

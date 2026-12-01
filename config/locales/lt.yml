@@ -1113,3 +1113,6 @@ lt:
     free_to: "Iki"
     free_reset_hint: "Grįžti į rezervacijos langą"
     print_free_title: "Laisva vizitams"
+    free_days_marked_team: "Pažymėtos dienos, kai visi pažymėti turi laisvo laiko."
+    allow_overlap: "Leisti persidengti su esamais vizitais"
+    unavailability_pick_stylist_first: "Pažymėkite bent vieną kirpėją, kad nustatytumėte laiką."

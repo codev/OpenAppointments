@@ -16,8 +16,11 @@ class StorePhonesAsE164 < ActiveRecord::Migration[8.1]
 
   private
 
+  # A column dropped by a later migration is skipped so this one still reruns.
   def normalize(table, columns)
     columns.each do |column|
+      next unless column_exists?(table, column)
+
       select_rows("SELECT id, #{column} FROM #{table} WHERE #{column} IS NOT NULL").each do |id, value|
         normalized = Messaging::Template.e164(value)
         next if normalized == value

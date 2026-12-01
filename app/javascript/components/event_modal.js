@@ -4,6 +4,10 @@
  * with a [data-event-saved] marker: close, notify, reload the calendar.
  */
 App.Components.EventModal = (function () {
+    // The busy time fields that wait for a stylist to be ticked (unavailabilities_form/form).
+    const GATED_BY_STYLIST = '#unavailability-type, #free-date, #free-time, #allow-overlap, #start-datetime, ' +
+        '#unavailability-duration, #unavailability-notes, #save-unavailability';
+
     function frame() {
         return document.querySelector('turbo-frame#event');
     }
@@ -61,6 +65,7 @@ App.Components.EventModal = (function () {
         App.Utils.UI.initializeDateTimePicker($('.event-form .datetime-picker'));
         updateProviders();
         updateTimezone();
+        updateStylistGate();
         App.Components.FreeSlotPicker.initialize();
         modal().show();
         $('.event-form .modal-body').scrollTop(0);
@@ -99,6 +104,18 @@ App.Components.EventModal = (function () {
     function updateTimezone() {
         const picked = $('#select-provider option:selected, #unavailability-providers input:checked, #unavailability-providers input[type=hidden]').first();
         $('.event-form .provider-timezone').text(picked.data('timezone') || '-');
+    }
+
+    // Busy time with a tick list: the time fields, notes and Save wait for the first tick.
+    function updateStylistGate() {
+        const $boxes = $('#unavailability-providers input:checkbox');
+        if (!$boxes.length) {
+            return;
+        }
+        const none = !$boxes.filter(':checked').length;
+        $(GATED_BY_STYLIST).prop('disabled', none);
+        $('#unavailability-form').toggleClass('stylist-gated', none);
+        $('#pick-stylist-hint').toggleClass('d-none', !none);
     }
 
     // A customer without a language keeps the dialog's default one.
@@ -201,6 +218,7 @@ App.Components.EventModal = (function () {
 
             $(document).on('change', '#select-service', () => updateProviders(true));
             $(document).on('change', '#select-provider, #unavailability-providers input', updateTimezone);
+            $(document).on('change', '#unavailability-providers input', updateStylistGate);
             $(document).on('click', '#select-customer', () => toggleCustomerList(!$('#existing-customers-list').is(':visible')));
             $(document).on('click', '#existing-customers-list div', (event) => {
                 fillCustomer(JSON.parse(event.currentTarget.dataset.customer));

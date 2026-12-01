@@ -1113,3 +1113,6 @@ pt-br:
     free_to: "Até"
     free_reset_hint: "Voltar para a janela de reservas"
     print_free_title: "Livre para agendamentos"
+    free_days_marked_team: "Os dias com um horário livre para todos os marcados estão destacados."
+    allow_overlap: "Permitir sobreposição com agendamentos existentes"
+    unavailability_pick_stylist_first: "Marque pelo menos um cabeleireiro para definir o horário."

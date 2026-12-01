@@ -1113,3 +1113,6 @@ ca:
     free_to: "Fins a"
     free_reset_hint: "Torna al període de reserva"
     print_free_title: "Lliure per a cites"
+    free_days_marked_team: "Es marquen els dies amb una hora lliure per a tots els seleccionats."
+    allow_overlap: "Permet solapar-se amb cites existents"
+    unavailability_pick_stylist_first: "Marqueu almenys un estilista per fixar l'hora."

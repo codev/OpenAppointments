@@ -10,8 +10,6 @@ class StorePhonesAsE164MigrationTest < ActiveSupport::TestCase
     ActiveRecord::Migration.suppress_messages { migration.down }
     users(:jx).update_columns(phone_number: "07700 900.123", mobile_number: "(07700) 900124\n")
     users(:zane).update_columns(phone_number: "", mobile_number: "447700900125")
-    entry = WaitlistEntry.create!(service: services(:haircut), name: "Wait", email: "w@example.org")
-    entry.update_columns(phone: "07700 900126")
     counts = -> { [ UserSetting.count, Appointment.count, ServiceProviderLink.count, User.count ] }
     before = counts.call
 
@@ -20,7 +18,6 @@ class StorePhonesAsE164MigrationTest < ActiveSupport::TestCase
     assert_equal before, counts.call
     assert_equal [ "+447700900123", "+447700900124" ], [ users(:jx).reload.phone_number, users(:jx).mobile_number ]
     assert_equal [ nil, "+447700900125" ], [ users(:zane).reload.phone_number, users(:zane).mobile_number ]
-    assert_equal "+447700900126", entry.reload.phone
     assert connection.index_exists?(:users, :phone_number)
     assert connection.index_exists?(:users, :mobile_number)
   end

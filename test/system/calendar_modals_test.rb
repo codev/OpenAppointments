@@ -341,8 +341,9 @@ class CalendarModalsTest < ApplicationSystemTestCase
       check "Zane"
       check "Other"
       select "Meeting", from: "unavailability-type"
-      find("#unavailability-start").set("#{today} 3:00 pm\t")
-      find("#unavailability-end").set("#{today} 4:00 pm\t")
+      check "Allow overlapping with existing appointments"
+      find("#start-datetime").set("#{today} 3:00 pm\t")
+      fill_in "unavailability-duration", with: "60"
       fill_in "unavailability-notes", with: "All staff"
       click_on "Save"
     end

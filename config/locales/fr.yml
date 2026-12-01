@@ -1113,3 +1113,6 @@ fr:
     free_to: "Au"
     free_reset_hint: "Revenir à la fenêtre de réservation"
     print_free_title: "Libre pour des rendez-vous"
+    free_days_marked_team: "Les jours avec un créneau libre pour toutes les personnes cochées sont marqués."
+    allow_overlap: "Autoriser le chevauchement avec des rendez-vous existants"
+    unavailability_pick_stylist_first: "Cochez au moins un coiffeur pour fixer l'heure."

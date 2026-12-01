@@ -8,6 +8,8 @@ module Bookings
     customer = appointment.customer
     Notifications.appointment_saved(appointment, service, appointment.provider, customer, manage_mode: manage_mode)
     Webhooks.trigger(Webhooks::APPOINTMENT_SAVE, appointment)
-    WaitlistEntry.where(email: customer.email, service_id: service.id).delete_all if customer.email.present?
+    return if customer.email.blank?
+
+    WaitlistEntry.where("LOWER(email) = ?", customer.email.downcase).where(service_id: service.id).delete_all
   end
 end

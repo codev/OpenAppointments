@@ -1113,3 +1113,6 @@ tr:
     free_to: "Bitiş"
     free_reset_hint: "Rezervasyon aralığına dön"
     print_free_title: "Randevuya uygun boş saatler"
+    free_days_marked_team: "Seçilen herkesin boş olduğu bir saat bulunan günler işaretlidir."
+    allow_overlap: "Mevcut randevularla çakışmaya izin ver"
+    unavailability_pick_stylist_first: "Saati belirlemek için en az bir kuaför seçin."

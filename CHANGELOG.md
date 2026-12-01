@@ -3,6 +3,11 @@
 The about page lists these notes; every release needs a section here matching
 CloudronManifest.json.
 
+## 4.1.0
+
+- Busy time dialog: the same free slot picker as the appointment dialog, following the ticked stylists. The date picker marks the days with a time at which every ticked stylist is free for the length, and Free times lists those times every 15 minutes; picking one sets the start. A tick box, Allow overlapping with existing appointments, swaps the list for the plain start field for holidays, sickness and anything that deliberately covers bookings; editing a busy time that sits on booked time opens with it ticked. The End field is replaced by Duration (Minutes): a calendar drag still gives its length, a new busy time starts at 30 minutes. Until a stylist is ticked the other fields and Save are greyed out. Editing a team busy time keeps its own slot for everyone in it.
+- Waiting list: email only. The signup form no longer asks for a phone number and the list page shows the email alone. Booking the service now takes the customer off the list, and a second signup is refused, whatever the case of the email typed; before, a capital letter kept them on the list and the notices kept coming.
+
 ## 4.0.0
 
 - Appointment dialog: a free slot picker finds the time. The date picker marks the days on which the stylist has a gap for the length (a dot), shows busy working days in a mid grey and closed days in a lighter grey, and lands on the first day with a free slot. Choosing a day lists its free start times in a Free times dropdown, at the service's step; picking one sets the start. Other time shows the plain start field for meetings, times off the grid or deliberate double booking. Staff booking ignores the public notice and future booking limits. Editing keeps the appointment's own slot in the list.
