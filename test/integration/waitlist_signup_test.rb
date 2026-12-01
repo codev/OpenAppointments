@@ -23,7 +23,7 @@ class WaitlistSignupTest < ActionDispatch::IntegrationTest
     get "/booking", params: @state
     assert_select "#waitlist-form input[name='waitlist[name]']"
     assert_select "#waitlist-form input[name='waitlist[email]']"
-    assert_select "#waitlist-form input[name='waitlist[phone]']"
+    assert_select "#waitlist-form input[name='waitlist[phone]']", 0
     assert_select "#waitlist-form button", text: I18n.t("ea.waitlist_join")
 
     Setting.set("waitlist_enabled", "0")
@@ -63,8 +63,9 @@ class WaitlistSignupTest < ActionDispatch::IntegrationTest
     end
     assert_response :success
     entry = WaitlistEntry.last
-    assert_equal [ "Waiting Person", "waiting@example.org", "+447700900001", services(:haircut).id, users(:zane).id ],
-                 [ entry.name, entry.email, entry.phone, entry.service_id, entry.provider_id ]
+    assert_equal [ "Waiting Person", "waiting@example.org", services(:haircut).id, users(:zane).id ],
+                 [ entry.name, entry.email, entry.service_id, entry.provider_id ]
+    assert_not WaitlistEntry.column_names.include?("phone"), "the waiting list is email only"
     assert_select "#wizard-frame-3"
     assert_select "#waitlist .alert-success", text: I18n.t("ea.waitlist_joined")
     assert_select "#waitlist-form", 0
@@ -110,8 +111,8 @@ class WaitlistSignupTest < ActionDispatch::IntegrationTest
     assert_includes response.body, I18n.t("ea.waitlist_link_invalid")
   end
 
-  test "booking the service takes the customer off the list" do
-    entry = WaitlistEntry.create!(name: "W", email: "review@example.org", service: services(:haircut))
+  test "booking the service takes the customer off the list whatever the email's case" do
+    entry = WaitlistEntry.create!(name: "W", email: "Review@Example.org", service: services(:haircut))
     other = WaitlistEntry.create!(name: "W", email: "review@example.org", service: services(:group_session))
     users(:zane).settings.update!(working_plan: @open_hours)
     travel_to(Time.new(2026, 7, 10, 12, 0, 0)) do

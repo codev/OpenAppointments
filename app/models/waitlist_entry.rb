@@ -1,14 +1,14 @@
 # A customer waiting for a slot: matched against freed slots and the daily
 # availability check until the entry expires or they unsubscribe. Signing up
 # copies the service duration so a later service edit does not change what
-# the customer asked for.
+# the customer asked for. The list is email only: a signup has no phone, so
+# the SMS channels have no address for it and skip it.
 class WaitlistEntry < ApplicationRecord
   belongs_to :service
   belongs_to :provider, class_name: "User", optional: true
 
   validates :name, :email, presence: true
   before_validation :set_defaults, on: :create
-  before_validation { self.phone = Messaging::Template.e164(phone) if phone_changed? }
 
   scope :live, ->(now = Time.current) { where("expires_at > ?", now) }
   scope :oldest_first, -> { order(:created_at, :id) }
@@ -33,7 +33,7 @@ class WaitlistEntry < ApplicationRecord
   def expired?(now = Time.current) = expires_at <= now
 
   # Message channels address a recipient like a user.
-  def phone_number = phone
+  def phone_number = nil
   def mobile_number = nil
 
   private

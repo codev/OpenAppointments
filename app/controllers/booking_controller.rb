@@ -98,7 +98,7 @@ class BookingController < ApplicationController
     return head :bad_request unless @reachable.include?("time")
 
     @step = "time"
-    signup = params.fetch(:waitlist, {}).permit(:name, :email, :phone).to_h
+    signup = params.fetch(:waitlist, {}).permit(:name, :email).to_h
     @waitlist_notice, @waitlist_alert = waitlist_signup(signup)
     render :index
   end
