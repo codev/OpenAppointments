@@ -76,10 +76,10 @@ class WaitlistSignupTest < ActionDispatch::IntegrationTest
     assert_nil WaitlistEntry.last.provider_id
   end
 
-  test "joining twice for the same service is refused" do
+  test "joining twice for the same service is refused whatever the email's case" do
     join
     assert_no_difference "WaitlistEntry.count" do
-      join
+      join(waitlist: { email: "Waiting@Example.org" })
     end
     assert_select "#waitlist .alert-warning", text: I18n.t("ea.waitlist_already_joined")
   end
