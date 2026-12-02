@@ -246,6 +246,23 @@ class CalendarModalsTest < ApplicationSystemTestCase
     assert_operator widths["button"], :<, widths["row"] / 2, "Feed spans #{widths['button']} of #{widths['row']}px"
   end
 
+  test "the popover closes from the x in its header or a click elsewhere, with no Close button" do
+    Appointment.create!(provider: users(:zane), customer: users(:jx), service: services(:haircut),
+                        start_datetime: soon, end_datetime: soon + 30.minutes, appointment_status: AppointmentStatus.of("booked"))
+    visit calendar_url
+    open_event("JX")
+    within(".popover") do
+      assert_no_selector "button", text: "Close"
+      assert_selector ".popover-header .btn-close.close-popover"
+    end
+    find(".fc-toolbar-title").click
+    assert_no_selector ".popover", wait: 5
+
+    open_event("JX")
+    find(".popover .popover-header .btn-close").click
+    assert_no_selector ".popover", wait: 5
+  end
+
   test "an ended appointment's popover offers no Cancel and the buttons stay inside the popover" do
     start = wall_now - 40.minutes
     Appointment.create!(provider: users(:zane), customer: users(:jx), service: services(:haircut),
@@ -331,7 +348,9 @@ class CalendarModalsTest < ApplicationSystemTestCase
     other.create_settings!(username: "other", password: Passwords.hash("stylistpass1"), working_plan: users(:zane).settings.working_plan)
     ServiceProviderLink.create!(id_users: other.id, id_services: services(:haircut).id)
 
-    visit appointments_url
+    # A day both work: the List shows nothing on a non-working day.
+    date = working_day(0)
+    visit appointments_url(date: date)
     find("#calendar-actions [data-bs-toggle=dropdown]").click
     find("#insert-unavailability").click
     assert_selector "#save-unavailability", visible: true, wait: 5
@@ -342,7 +361,7 @@ class CalendarModalsTest < ApplicationSystemTestCase
       check "Other"
       select "Meeting", from: "unavailability-type"
       check "Allow overlapping with existing appointments"
-      find("#start-datetime").set("#{today} 3:00 pm\t")
+      find("#start-datetime").set("#{date.strftime('%d/%m/%Y')} 3:00 pm\t")
       fill_in "unavailability-duration", with: "60"
       fill_in "unavailability-notes", with: "All staff"
       click_on "Save"

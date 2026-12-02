@@ -5,6 +5,7 @@ CloudronManifest.json.
 
 ## 4.2.0
 
+- Calendar and List: the details popover closes when you click anywhere else on the page, and from a small x at the top right of its header. The Close button has gone from its row of actions.
 - Inbox: an email the receiving server refused (a bounce) now shows as a red row reading "Could not deliver to" the address, under the client's name with a link to their page, with the subject of the email that failed and the server's reason. The email itself is marked Failed in the Messages log and on the client's messages tab. Before, a bounce appeared as an unknown sender called MAILER-DAEMON and the email stayed marked Sent.
 
 ## 4.1.0

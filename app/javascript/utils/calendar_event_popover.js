@@ -145,11 +145,12 @@ App.Utils.CalendarEventPopover = (function () {
     }
 
     /**
-     * Create the standard popover action buttons.
+     * Create the standard popover action buttons. Closing is the x in the
+     * popover header (App.Utils.CalendarEvents.popoverTitle), not a button here.
      *
      * @param {string} displayEdit - CSS class to show/hide edit button.
      * @param {string} displayDelete - CSS class to show/hide delete button.
-     * @param {Array<jQuery>} [extraButtons] - Extra elements placed after the close button.
+     * @param {Array<jQuery>} [extraButtons] - Extra elements placed first.
      * @param {string} [displayCancel] - CSS class to show/hide the cancel button (appointments only).
      * @returns {jQuery} Button container element.
      */
@@ -157,7 +158,6 @@ App.Utils.CalendarEventPopover = (function () {
         return $('<div/>', {
             class: 'd-flex flex-wrap justify-content-center gap-2',
             html: [
-                createPopoverButton('close-popover btn btn-outline-secondary', 'fas fa-ban', 'close'),
                 ...extraButtons,
                 createPopoverButton(
                     'cancel-popover btn btn-outline-secondary ' + displayCancel,
@@ -381,11 +381,6 @@ App.Utils.CalendarEventPopover = (function () {
                 ...createPopoverRow('start', formatDateTime(info.event.start)),
                 ...createPopoverRow('end', formatDateTime(info.event.end)),
                 ...createPopoverRow('notes', data.notes || '-'),
-                $('<hr/>'),
-                $('<div/>', {
-                    class: 'd-flex justify-content-center',
-                    html: [createPopoverButton('close-popover btn btn-outline-secondary', 'fas fa-ban', 'close')],
-                }),
             ],
         });
     }

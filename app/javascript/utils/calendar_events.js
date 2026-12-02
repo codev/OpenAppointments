@@ -134,6 +134,18 @@ App.Utils.CalendarEvents = (function () {
     function configure(reloadFunction) {
         reload = reloadFunction;
         $calendarPage().on('click', '.close-popover', closePopover);
+        // A click anywhere but inside the popover or on its event closes it.
+        $(document)
+            .off('click.popover')
+            .on('click.popover', (event) => {
+                if (!$popoverTarget || $(event.target).closest('.popover').length) {
+                    return;
+                }
+                if ($popoverTarget.is(event.target) || $popoverTarget.has(event.target).length) {
+                    return;
+                }
+                closePopover();
+            });
         $calendarPage().on('click', '.edit-popover', onEditPopoverClick);
         $calendarPage().on('click', '.delete-popover', onDeletePopoverClick);
         $calendarPage().on('click', '.cancel-popover', onCancelPopoverClick);
@@ -201,6 +213,17 @@ App.Utils.CalendarEvents = (function () {
             $popoverTarget.popover('dispose');
             $popoverTarget = null;
         }
+    }
+
+    // The popover header: the event's title and the x that closes it.
+    function popoverTitle(title) {
+        return $('<div/>', {
+            class: 'd-flex align-items-center justify-content-between gap-2',
+            html: [
+                $('<span/>', {text: title}),
+                $('<button/>', {type: 'button', class: 'btn-close close-popover', 'aria-label': lang('close')}),
+            ],
+        });
     }
 
     // Event dialog: forms load into the event frame (components/event_modal.js shows it).
@@ -347,7 +370,7 @@ App.Utils.CalendarEvents = (function () {
 
         $target.popover({
             placement,
-            title: App.Utils.String.escapeHtml(info.event.title),
+            title: popoverTitle(info.event.title),
             content: $html,
             html: true,
             container: '#calendar',

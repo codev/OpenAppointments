@@ -1098,6 +1098,11 @@ $bubble-radius: 1.1rem;
     line-height: 1.25;
 }
 
+/* The event popover closes from the small x at the right of its header. */
+#calendar .popover-header .btn-close {
+    font-size: 0.7rem;
+}
+
 /* Appointment and unavailability entries are buttons that open the details
    popover. The background reset stays below the entry kinds' backgrounds. */
 #calendar .calendar-view button.day-entry {
