@@ -1116,3 +1116,4 @@ en:
     free_days_marked_team: "Days with a time free for everyone ticked are marked."
     allow_overlap: "Allow overlapping with existing appointments"
     unavailability_pick_stylist_first: "Tick at least one stylist to set the time."
+    messages_bounced: "Could not deliver to {address}"

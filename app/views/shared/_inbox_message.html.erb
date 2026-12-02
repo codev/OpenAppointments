@@ -4,8 +4,9 @@
     the left and Undo on the right. The bubble's bottom line has the customer
     (linked to their conversation, or Unknown sender) and address on the
     left, the time and (unknown senders) Delete on the right. Read state is
-    not shown here. Only incoming messages are listed. Locals: message, moved
-    (after a Move). %>
+    not shown here. A bounce (a failed incoming message) opens with the
+    address it could not reach. Only incoming messages are listed. Locals:
+    message, moved (after a Move). %>
 <% provider_label = Messaging.channel(message.channel)&.label || message.channel %>
 <div class="inbox-message py-3 border-bottom" id="inbox-message-<%= message.id %>">
     <% others = message.other_customers_on_contact %>
@@ -21,6 +22,9 @@
     <div class="inbox-row d-flex flex-wrap align-items-start gap-2">
     <div class="bubble-row in<%= ' failed' if message.status == 'failed' %><%= ' unknown' if message.customer_id.nil? %>">
         <div class="bubble bubble-<%= message.channel %>" title="<%= provider_label %>">
+            <% if message.bounced? %>
+                <div class="bubble-subject"><%= lang('messages_bounced').sub("{address}") { message.from_address } %></div>
+            <% end %>
             <% if message.subject.present? %>
                 <div class="bubble-subject"><%= message.subject %></div>
             <% end %>

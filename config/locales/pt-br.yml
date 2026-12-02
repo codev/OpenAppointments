@@ -1116,3 +1116,4 @@ pt-br:
     free_days_marked_team: "Os dias com um horário livre para todos os marcados estão destacados."
     allow_overlap: "Permitir sobreposição com agendamentos existentes"
     unavailability_pick_stylist_first: "Marque pelo menos um cabeleireiro para definir o horário."
+    messages_bounced: "Não foi possível entregar para {address}"

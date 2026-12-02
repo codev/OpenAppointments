@@ -1116,3 +1116,4 @@ he:
     free_days_marked_team: "מסומנים ימים עם שעה פנויה לכל מי שסומן."
     allow_overlap: "אפשר חפיפה עם פגישות קיימות"
     unavailability_pick_stylist_first: "סמנו לפחות מעצב שיער אחד כדי לקבוע את השעה."
+    messages_bounced: "לא ניתן היה למסור אל {address}"

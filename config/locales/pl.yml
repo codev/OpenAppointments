@@ -1116,3 +1116,4 @@ pl:
     free_days_marked_team: "Oznaczone są dni z godziną wolną dla wszystkich zaznaczonych."
     allow_overlap: "Zezwól na nakładanie się z istniejącymi wizytami"
     unavailability_pick_stylist_first: "Zaznacz co najmniej jednego stylistę, aby ustawić godzinę."
+    messages_bounced: "Nie udało się dostarczyć do {address}"

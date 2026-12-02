@@ -1116,3 +1116,4 @@ ca:
     free_days_marked_team: "Es marquen els dies amb una hora lliure per a tots els seleccionats."
     allow_overlap: "Permet solapar-se amb cites existents"
     unavailability_pick_stylist_first: "Marqueu almenys un estilista per fixar l'hora."
+    messages_bounced: "No s'ha pogut lliurar a {address}"

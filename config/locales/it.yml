@@ -1116,3 +1116,4 @@ it:
     free_days_marked_team: "Sono segnati i giorni con un orario libero per tutti i selezionati."
     allow_overlap: "Consenti la sovrapposizione con appuntamenti esistenti"
     unavailability_pick_stylist_first: "Seleziona almeno un parrucchiere per impostare l'orario."
+    messages_bounced: "Impossibile consegnare a {address}"

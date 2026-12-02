@@ -1116,3 +1116,4 @@ cs:
     free_days_marked_team: "Označeny jsou dny s časem volným pro všechny zaškrtnuté."
     allow_overlap: "Povolit překrývání se stávajícími schůzkami"
     unavailability_pick_stylist_first: "Zaškrtněte alespoň jednoho stylistu pro nastavení času."
+    messages_bounced: "Nepodařilo se doručit na {address}"

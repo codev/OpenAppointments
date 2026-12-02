@@ -1116,3 +1116,4 @@ sv:
     free_days_marked_team: "Dagar med en tid som är ledig för alla ikryssade är markerade."
     allow_overlap: "Tillåt överlappning med befintliga bokningar"
     unavailability_pick_stylist_first: "Kryssa i minst en frisör för att ange tiden."
+    messages_bounced: "Kunde inte levereras till {address}"

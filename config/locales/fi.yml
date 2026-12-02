@@ -1116,3 +1116,4 @@ fi:
     free_days_marked_team: "Päivät, joina kaikilla valituilla on vapaa aika, on merkitty."
     allow_overlap: "Salli päällekkäisyys olemassa olevien varausten kanssa"
     unavailability_pick_stylist_first: "Valitse vähintään yksi kampaaja asettaaksesi ajan."
+    messages_bounced: "Toimitus osoitteeseen {address} epäonnistui"

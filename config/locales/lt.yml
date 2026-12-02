@@ -1116,3 +1116,4 @@ lt:
     free_days_marked_team: "Pažymėtos dienos, kai visi pažymėti turi laisvo laiko."
     allow_overlap: "Leisti persidengti su esamais vizitais"
     unavailability_pick_stylist_first: "Pažymėkite bent vieną kirpėją, kad nustatytumėte laiką."
+    messages_bounced: "Nepavyko pristatyti adresu {address}"

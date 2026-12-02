@@ -1116,3 +1116,4 @@ sq:
     free_days_marked_team: "Shënohen ditët me një orë të lirë për të gjithë të zgjedhurit."
     allow_overlap: "Lejo mbivendosjen me takimet ekzistuese"
     unavailability_pick_stylist_first: "Zgjidhni të paktën një stilist për të caktuar orën."
+    messages_bounced: "Nuk u dorëzua dot te {address}"

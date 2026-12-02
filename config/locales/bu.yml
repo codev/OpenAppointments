@@ -1116,3 +1116,4 @@ bu:
     free_days_marked_team: "Отбелязани са дните с час, свободен за всички избрани."
     allow_overlap: "Разреши припокриване със съществуващи срещи"
     unavailability_pick_stylist_first: "Изберете поне един стилист, за да зададете часа."
+    messages_bounced: "Не може да се достави до {address}"

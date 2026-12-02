@@ -1116,3 +1116,4 @@ th:
     free_days_marked_team: "วันที่มีเวลาว่างสำหรับทุกคนที่เลือกจะถูกทำเครื่องหมาย"
     allow_overlap: "อนุญาตให้ซ้อนทับกับการนัดหมายที่มีอยู่"
     unavailability_pick_stylist_first: "เลือกช่างทำผมอย่างน้อยหนึ่งคนเพื่อกำหนดเวลา"
+    messages_bounced: "ไม่สามารถส่งถึง {address} ได้"

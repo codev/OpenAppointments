@@ -1116,3 +1116,4 @@ rs:
     free_days_marked_team: "Označeni su dani sa vremenom slobodnim za sve označene."
     allow_overlap: "Dozvoli preklapanje sa postojećim terminima"
     unavailability_pick_stylist_first: "Označite najmanje jednog frizera da postavite vreme."
+    messages_bounced: "Nije moguće isporučiti na {address}"

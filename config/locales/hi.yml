@@ -1116,3 +1116,4 @@ hi:
     free_days_marked_team: "वे दिन चिह्नित हैं जिनमें सभी चुने गए लोगों के लिए समय खाली है।"
     allow_overlap: "मौजूदा अपॉइंटमेंट के साथ ओवरलैप की अनुमति दें"
     unavailability_pick_stylist_first: "समय तय करने के लिए कम से कम एक स्टाइलिस्ट चुनें।"
+    messages_bounced: "{address} पर नहीं पहुँचाया जा सका"

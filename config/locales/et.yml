@@ -1116,3 +1116,4 @@ et:
     free_days_marked_team: "Märgitud on päevad, mil kõigil valitutel on vaba aeg."
     allow_overlap: "Luba kattumine olemasolevate kohtumistega"
     unavailability_pick_stylist_first: "Aja määramiseks märkige vähemalt üks stilist."
+    messages_bounced: "Ei õnnestunud toimetada aadressile {address}"

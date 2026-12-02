@@ -1116,3 +1116,4 @@ ro:
     free_days_marked_team: "Sunt marcate zilele cu o oră liberă pentru toți cei bifați."
     allow_overlap: "Permite suprapunerea cu programările existente"
     unavailability_pick_stylist_first: "Bifați cel puțin un stilist pentru a stabili ora."
+    messages_bounced: "Nu s-a putut livra la {address}"

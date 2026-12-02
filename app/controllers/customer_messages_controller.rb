@@ -110,6 +110,8 @@ class CustomerMessagesController < ApplicationController
       "subject" => message.subject,
       "body" => message.body,
       "status" => message.status,
+      "bounced" => message.bounced?,
+      "from_address" => message.from_address,
       "read" => message.direction != "incoming" || message.read?,
       "created_at" => message.created_at && DateDisplay.format_time_brief(message.created_at)
     }

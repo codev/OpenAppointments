@@ -1116,3 +1116,4 @@ mr:
     free_days_marked_team: "निवडलेल्या सर्वांसाठी मोकळा वेळ असलेले दिवस चिन्हांकित आहेत."
     allow_overlap: "विद्यमान भेटींसह ओव्हरलॅपला परवानगी द्या"
     unavailability_pick_stylist_first: "वेळ ठरवण्यासाठी किमान एक स्टायलिस्ट निवडा."
+    messages_bounced: "{address} वर पोहोचवता आले नाही"

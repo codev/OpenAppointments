@@ -49,4 +49,112 @@ class MessagesMailboxTest < ActionMailbox::TestCase
     receive_inbound_email_from_mail(from: users(:jx).email, to: "shop@example.org", subject: "Hi", body: "Late")
     assert_equal partner.id, Message.incoming.sole.customer_id
   end
+  BOUNCE_SUBJECT = "Delivery Status Notification (Failure)".freeze
+
+  # An Amazon SES style delivery report: the human text, the machine
+  # delivery-status part and the returned headers.
+  def bounce_source(address, reason: "550 5.1.1 No such user")
+    <<~MAIL
+      From: MAILER-DAEMON@amazonses.com
+      To: shop@example.org
+      Subject: #{BOUNCE_SUBJECT}
+      Content-Type: multipart/report; report-type=delivery-status; boundary="report"
+
+      --report
+      Content-Type: text/plain; charset=us-ascii
+
+      An error occurred while trying to deliver the mail to the following recipients:
+      #{address}
+
+      --report
+      Content-Type: message/delivery-status
+
+      Reporting-MTA: dns; a8-50.smtp-out.amazonses.com
+
+      Final-Recipient: rfc822; #{address}
+      Action: failed
+      Status: 5.1.1
+      Remote-MTA: dns; mx.example.org
+      Diagnostic-Code: smtp; #{reason}
+
+      --report
+      Content-Type: message/rfc822
+
+      From: Open Out <shop@example.org>
+      To: #{address}
+      Subject: Your appointment is confirmed
+
+      --report--
+    MAIL
+  end
+
+  def sent_confirmation(address)
+    Message.create!(direction: "outgoing", channel: "email", status: "sent", to_address: address,
+                    subject: "Your appointment is confirmed", body: "See you then", audience: "customer",
+                    customer_id: User.customers_by_contact(email: address).first&.id)
+  end
+
+  test "a bounce marks the sent email failed and lands on the customer's thread as a failed message" do
+    Notification.create!(title: "Customer Message Received", event: "customer_message", audiences: %w[provider],
+                         channels: %w[email], short_text: "New message from {{Customer Name}}")
+    Appointment.create!(start_datetime: 2.days.from_now, end_datetime: 2.days.from_now + 30.minutes,
+                        provider: users(:zane), customer: users(:jx), service: services(:haircut), status: "Booked")
+    confirmation = sent_confirmation(users(:jx).email)
+
+    receive_inbound_email_from_source(bounce_source(users(:jx).email))
+
+    assert_equal "failed", confirmation.reload.status
+    assert_equal "Bounced: 550 5.1.1 No such user", confirmation.error
+    bounce = Message.incoming.sole
+    assert bounce.bounced?
+    assert_equal "failed", bounce.status
+    assert_equal users(:jx).id, bounce.customer_id
+    assert_equal users(:jx).email, bounce.from_address
+    assert_equal "Your appointment is confirmed", bounce.subject, "the bounced email's subject, not the report's"
+    assert_equal "550 5.1.1 No such user", bounce.body
+    assert_includes bounce.source, "following recipients"
+    assert_nil bounce.read_at
+    assert_equal 1, Message.outgoing.count, "a bounce does not notify the stylist"
+  end
+
+  test "a bounce for an address no customer uses stays an unknown sender" do
+    receive_inbound_email_from_source(bounce_source("nobody@example.org"))
+    bounce = Message.incoming.sole
+    assert bounce.bounced?
+    assert_nil bounce.customer_id
+    assert_equal "nobody@example.org", bounce.from_address
+    assert_equal BOUNCE_SUBJECT, bounce.subject
+    assert_equal 1, Message.unread.unknown_sender.count
+  end
+
+  test "a bounce with no sent email to match still finds the customer by the address" do
+    receive_inbound_email_from_source(bounce_source(users(:jx).email.upcase))
+    bounce = Message.incoming.sole
+    assert_equal users(:jx).id, bounce.customer_id
+    assert_equal BOUNCE_SUBJECT, bounce.subject
+  end
+
+  test "a plain text bounce without a delivery status part still names the address" do
+    confirmation = sent_confirmation(users(:jx).email)
+    receive_inbound_email_from_mail(
+      from: "MAILER-DAEMON@example.net", to: "shop@example.org", subject: "Undelivered Mail Returned to Sender",
+      body: "I'm sorry to have to inform you that your message could not be delivered to the following recipients:\n<#{users(:jx).email}>: host mx.example.org said: 550 unknown user\n"
+    )
+    bounce = Message.incoming.sole
+    assert bounce.bounced?
+    assert_equal users(:jx).email, bounce.from_address
+    assert_equal users(:jx).id, bounce.customer_id
+    assert_includes bounce.body, "550 unknown user", "with no diagnostic code the report text is the body"
+    assert_equal "failed", confirmation.reload.status
+    assert_equal "Bounced", confirmation.error
+  end
+
+  test "an older failed email is left alone and only the latest sent one is marked" do
+    older = sent_confirmation(users(:jx).email)
+    older.update!(status: "failed", error: "SMTP timeout", created_at: 2.days.ago)
+    latest = sent_confirmation(users(:jx).email)
+    receive_inbound_email_from_source(bounce_source(users(:jx).email))
+    assert_equal "SMTP timeout", older.reload.error
+    assert_equal "Bounced: 550 5.1.1 No such user", latest.reload.error
+  end
 end
