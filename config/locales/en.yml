@@ -1117,3 +1117,4 @@ en:
     allow_overlap: "Allow overlapping with existing appointments"
     unavailability_pick_stylist_first: "Tick at least one stylist to set the time."
     messages_bounced: "Could not deliver to {address}"
+    delete_instead_of_cancel_warning: "Deleting instead of cancelling will delete the appointment from the calendar and the client's history"

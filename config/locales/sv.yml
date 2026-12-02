@@ -1117,3 +1117,4 @@ sv:
     allow_overlap: "Tillåt överlappning med befintliga bokningar"
     unavailability_pick_stylist_first: "Kryssa i minst en frisör för att ange tiden."
     messages_bounced: "Kunde inte levereras till {address}"
+    delete_instead_of_cancel_warning: "Radering i stället för avbokning tar bort bokningen från kalendern och från kundens historik"

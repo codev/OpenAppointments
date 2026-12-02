@@ -1117,3 +1117,4 @@ pt:
     allow_overlap: "Permitir sobreposição com marcações existentes"
     unavailability_pick_stylist_first: "Assinale pelo menos um cabeleireiro para definir a hora."
     messages_bounced: "Não foi possível entregar a {address}"
+    delete_instead_of_cancel_warning: "Eliminar em vez de cancelar apagará a marcação do calendário e do histórico do cliente"

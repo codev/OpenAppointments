@@ -1117,3 +1117,4 @@ ro:
     allow_overlap: "Permite suprapunerea cu programările existente"
     unavailability_pick_stylist_first: "Bifați cel puțin un stilist pentru a stabili ora."
     messages_bounced: "Nu s-a putut livra la {address}"
+    delete_instead_of_cancel_warning: "Ștergerea în loc de anulare va elimina programarea din calendar și din istoricul clientului"

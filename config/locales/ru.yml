@@ -1117,3 +1117,4 @@ ru:
     allow_overlap: "Разрешить пересечение с существующими записями"
     unavailability_pick_stylist_first: "Отметьте хотя бы одного мастера, чтобы задать время."
     messages_bounced: "Не удалось доставить на {address}"
+    delete_instead_of_cancel_warning: "Удаление вместо отмены уберёт запись из календаря и из истории клиента"

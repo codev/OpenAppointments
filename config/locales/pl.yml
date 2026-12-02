@@ -1117,3 +1117,4 @@ pl:
     allow_overlap: "Zezwól na nakładanie się z istniejącymi wizytami"
     unavailability_pick_stylist_first: "Zaznacz co najmniej jednego stylistę, aby ustawić godzinę."
     messages_bounced: "Nie udało się dostarczyć do {address}"
+    delete_instead_of_cancel_warning: "Usunięcie zamiast odwołania usunie wizytę z kalendarza i z historii klienta"

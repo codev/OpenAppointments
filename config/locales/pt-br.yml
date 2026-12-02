@@ -1117,3 +1117,4 @@ pt-br:
     allow_overlap: "Permitir sobreposição com agendamentos existentes"
     unavailability_pick_stylist_first: "Marque pelo menos um cabeleireiro para definir o horário."
     messages_bounced: "Não foi possível entregar para {address}"
+    delete_instead_of_cancel_warning: "Excluir em vez de cancelar apagará o agendamento do calendário e do histórico do cliente"

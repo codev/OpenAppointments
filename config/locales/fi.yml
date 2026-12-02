@@ -1117,3 +1117,4 @@ fi:
     allow_overlap: "Salli päällekkäisyys olemassa olevien varausten kanssa"
     unavailability_pick_stylist_first: "Valitse vähintään yksi kampaaja asettaaksesi ajan."
     messages_bounced: "Toimitus osoitteeseen {address} epäonnistui"
+    delete_instead_of_cancel_warning: "Poistaminen perumisen sijaan poistaa ajan kalenterista ja asiakkaan historiasta"

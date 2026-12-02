@@ -6,7 +6,7 @@
 <% classes = "day-entry day-entry-#{entry.kind} d-block text-reset text-decoration-none" %>
 <% style = entry.color ? "border-left-color: #{entry.color}" : nil %>
 <%# The customer's answers to the booking questions, then the appointment's notes. %>
-<% answers = %w[appointment freed].include?(entry.kind) ? displayed_answers(entry.record.customer) + [ entry.record.notes.to_s.squish.presence ].compact : [] %>
+<% answers = %w[appointment freed no_show].include?(entry.kind) ? displayed_answers(entry.record.customer) + [ entry.record.notes.to_s.squish.presence ].compact : [] %>
 <% content = capture do %>
     <small class="day-entry-time"><%= time.call(entry.start) %> - <%= time.call(entry.end) %></small>
     <span class="day-entry-title"><%= entry.title %></span>
@@ -15,7 +15,7 @@
     <% end %>
 <% end %>
 <% case entry.kind %>
-<% when "appointment", "freed" %>
+<% when "appointment", "freed", "no_show" %>
     <% row = EaRows.calendar_appointment_row(entry.record, unread_messages: unread_counts[entry.record.id_users_customer] || 0) %>
     <%= button_tag content, type: "button", class: classes, style: style, title: entry.title,
                             data: { event: row.to_json, title: entry.title } %>

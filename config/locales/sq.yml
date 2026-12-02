@@ -1117,3 +1117,4 @@ sq:
     allow_overlap: "Lejo mbivendosjen me takimet ekzistuese"
     unavailability_pick_stylist_first: "Zgjidhni të paktën një stilist për të caktuar orën."
     messages_bounced: "Nuk u dorëzua dot te {address}"
+    delete_instead_of_cancel_warning: "Fshirja në vend të anulimit do ta heqë takimin nga kalendari dhe nga historiku i klientit"

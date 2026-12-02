@@ -1117,3 +1117,4 @@ mr:
     allow_overlap: "विद्यमान भेटींसह ओव्हरलॅपला परवानगी द्या"
     unavailability_pick_stylist_first: "वेळ ठरवण्यासाठी किमान एक स्टायलिस्ट निवडा."
     messages_bounced: "{address} वर पोहोचवता आले नाही"
+    delete_instead_of_cancel_warning: "रद्द करण्याऐवजी हटवल्यास अपॉइंटमेंट कॅलेंडर आणि ग्राहकाच्या इतिहासातून नाहीशी होईल"

@@ -48,16 +48,25 @@ class ProviderDay
     @unavailabilities.any? { |u| u.start_datetime <= start_time && u.end_datetime >= end_time }
   end
 
+  # Any status but Booked is named in the title. A freed slot (cancelled,
+  # late cancelled, rescheduled) and a no show are kinds of their own, faded.
   def appointment_entries
     @appointments.map do |appointment|
       detail = appointment.service&.name.to_s
       name = appointment.customer&.name
       title = name.present? ? "#{name} - #{detail}" : detail
       title += " (#{I18n.t('ea.unpaid')})" if appointment.payment_due?
-      Entry.new(kind: appointment.frees_slot? ? "freed" : "appointment", start: appointment.start_datetime,
+      title += " (#{appointment.status})" if appointment.status.present? && appointment.status_kind != "booked"
+      Entry.new(kind: appointment_kind(appointment), start: appointment.start_datetime,
                 end: appointment.end_datetime, title: title,
                 color: appointment.service&.color, record: appointment)
     end
+  end
+
+  def appointment_kind(appointment)
+    return "freed" if appointment.frees_slot?
+
+    appointment.status_kind == "no_show" ? "no_show" : "appointment"
   end
 
   # Titled by the type and notes ("Meeting - All staff"), coloured by the type.

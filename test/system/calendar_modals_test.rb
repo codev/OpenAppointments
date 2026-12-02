@@ -109,6 +109,23 @@ class CalendarModalsTest < ApplicationSystemTestCase
     assert_match(/\Argb\(\d+, \d+, \d+\)\z/, background, "expected an opaque colour, got #{background}")
   end
 
+  test "a No Show event is faded and every status but Booked is named in the title" do
+    make = lambda do |start, status|
+      Appointment.create!(provider: users(:zane), customer: users(:jx), service: services(:haircut),
+                          start_datetime: start, end_datetime: start + 30.minutes, status: status)
+    end
+    make.call(soon, "No Show")
+    make.call(soon + 1.hour, "Late Cancel") # Cancelled starts unticked in the Statuses filter
+    make.call(soon + 2.hours, "Booked")
+    visit calendar_url
+    assert_selector ".fc-event.fc-no-show", text: "JX - Trim Cut (No Show)", wait: 10
+    assert_selector ".fc-event.fc-freed-slot", text: "JX - Trim Cut (Late Cancel)"
+    assert_selector ".fc-event:not(.fc-no-show):not(.fc-freed-slot)", text: "JX - Trim Cut"
+    assert_no_selector ".fc-event", text: "(Booked)"
+    opacity = page.evaluate_script("getComputedStyle(document.querySelector('.fc-event.fc-no-show')).opacity")
+    assert_equal "0.5", opacity
+  end
+
   def slot_times
     page.evaluate_script("[...document.querySelectorAll('td.fc-timegrid-slot-label[data-time]')].map((td) => td.dataset.time)")
   end

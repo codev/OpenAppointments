@@ -1117,3 +1117,4 @@ it:
     allow_overlap: "Consenti la sovrapposizione con appuntamenti esistenti"
     unavailability_pick_stylist_first: "Seleziona almeno un parrucchiere per impostare l'orario."
     messages_bounced: "Impossibile consegnare a {address}"
+    delete_instead_of_cancel_warning: "Eliminare invece di annullare cancellerà l'appuntamento dal calendario e dalla cronologia del cliente"

@@ -1117,3 +1117,4 @@
     allow_overlap: "Tillat overlapping med eksisterende avtaler"
     unavailability_pick_stylist_first: "Kryss av minst én stylist for å angi tidspunktet."
     messages_bounced: "Kunne ikke levere til {address}"
+    delete_instead_of_cancel_warning: "Sletting i stedet for avlysning fjerner avtalen fra kalenderen og fra kundens historikk"

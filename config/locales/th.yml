@@ -1117,3 +1117,4 @@ th:
     allow_overlap: "อนุญาตให้ซ้อนทับกับการนัดหมายที่มีอยู่"
     unavailability_pick_stylist_first: "เลือกช่างทำผมอย่างน้อยหนึ่งคนเพื่อกำหนดเวลา"
     messages_bounced: "ไม่สามารถส่งถึง {address} ได้"
+    delete_instead_of_cancel_warning: "การลบแทนการยกเลิกจะลบนัดหมายออกจากปฏิทินและประวัติของลูกค้า"

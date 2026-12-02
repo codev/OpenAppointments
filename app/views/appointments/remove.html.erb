@@ -7,6 +7,9 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
+            <% if @kind == "delete" %>
+                <p class="fw-bold"><%= lang('delete_instead_of_cancel_warning') %></p>
+            <% end %>
             <% if @error %><div class="alert alert-danger"><%= @error %></div><% end %>
             <p><%= lang('notify_users_on_delete_question') %></p>
             <div class="form-check">

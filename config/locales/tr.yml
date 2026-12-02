@@ -1117,3 +1117,4 @@ tr:
     allow_overlap: "Mevcut randevularla çakışmaya izin ver"
     unavailability_pick_stylist_first: "Saati belirlemek için en az bir kuaför seçin."
     messages_bounced: "{address} adresine teslim edilemedi"
+    delete_instead_of_cancel_warning: "İptal etmek yerine silmek, randevuyu takvimden ve müşterinin geçmişinden kaldırır"

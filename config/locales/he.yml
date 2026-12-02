@@ -1117,3 +1117,4 @@ he:
     allow_overlap: "אפשר חפיפה עם פגישות קיימות"
     unavailability_pick_stylist_first: "סמנו לפחות מעצב שיער אחד כדי לקבוע את השעה."
     messages_bounced: "לא ניתן היה למסור אל {address}"
+    delete_instead_of_cancel_warning: "מחיקה במקום ביטול תסיר את התור מהיומן ומההיסטוריה של הלקוח"

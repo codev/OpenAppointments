@@ -1117,3 +1117,4 @@ bu:
     allow_overlap: "Разреши припокриване със съществуващи срещи"
     unavailability_pick_stylist_first: "Изберете поне един стилист, за да зададете часа."
     messages_bounced: "Не може да се достави до {address}"
+    delete_instead_of_cancel_warning: "Изтриването вместо отказ ще премахне часа от календара и от историята на клиента"

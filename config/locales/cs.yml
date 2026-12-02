@@ -1117,3 +1117,4 @@ cs:
     allow_overlap: "Povolit překrývání se stávajícími schůzkami"
     unavailability_pick_stylist_first: "Zaškrtněte alespoň jednoho stylistu pro nastavení času."
     messages_bounced: "Nepodařilo se doručit na {address}"
+    delete_instead_of_cancel_warning: "Smazání místo zrušení odstraní schůzku z kalendáře i z historie klienta"

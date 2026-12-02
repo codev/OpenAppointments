@@ -1117,3 +1117,4 @@ fa:
     allow_overlap: "اجازه همپوشانی با قرارهای موجود"
     unavailability_pick_stylist_first: "برای تعیین زمان دست‌کم یک آرایشگر را انتخاب کنید."
     messages_bounced: "تحویل به {address} ممکن نبود"
+    delete_instead_of_cancel_warning: "حذف به جای لغو، نوبت را از تقویم و از سابقه مشتری پاک می‌کند"

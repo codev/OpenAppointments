@@ -1117,3 +1117,4 @@ de:
     allow_overlap: "Überschneidung mit bestehenden Terminen erlauben"
     unavailability_pick_stylist_first: "Mindestens eine Stylistin oder einen Stylisten ankreuzen, um die Zeit festzulegen."
     messages_bounced: "Zustellung an {address} nicht möglich"
+    delete_instead_of_cancel_warning: "Löschen statt Absagen entfernt den Termin aus dem Kalender und aus der Historie der Kundin oder des Kunden"

@@ -1117,3 +1117,4 @@ nl:
     allow_overlap: "Overlap met bestaande afspraken toestaan"
     unavailability_pick_stylist_first: "Vink minstens één stylist aan om de tijd in te stellen."
     messages_bounced: "Kon niet bezorgen aan {address}"
+    delete_instead_of_cancel_warning: "Verwijderen in plaats van annuleren haalt de afspraak uit de agenda en uit de geschiedenis van de klant"

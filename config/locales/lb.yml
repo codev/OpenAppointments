@@ -1117,3 +1117,4 @@ lb:
     allow_overlap: "Iwwerlappung mat bestoende Rendez-vousen erlaben"
     unavailability_pick_stylist_first: "Mindestens een Stylist ukräizen, fir d'Zäit festzeleeën."
     messages_bounced: "Konnt net un {address} zougestallt ginn"
+    delete_instead_of_cancel_warning: "Läschen amplaz ofsoen hëlt de Rendez-vous aus dem Kalenner an aus der Geschicht vum Client eraus"

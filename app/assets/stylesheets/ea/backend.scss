@@ -219,6 +219,10 @@ body .modal.full-screen .modal-push {
     text-decoration: line-through;
 }
 
+#calendar-page #calendar .fc-no-show {
+    opacity: 0.5;
+}
+
 #calendar-page #calendar .fc-unavailability {
     background-image: url('unavailability.jpg');
     background-blend-mode: hard-light;
@@ -1098,9 +1102,16 @@ $bubble-radius: 1.1rem;
     line-height: 1.25;
 }
 
-/* The event popover closes from the small x at the right of its header. */
-#calendar .popover-header .btn-close {
-    font-size: 0.7rem;
+/* The event popover closes from the x in its top right corner. */
+#calendar .popover-header {
+    padding-right: 2.25rem;
+}
+
+#calendar .popover .btn-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 0.9rem;
 }
 
 /* Appointment and unavailability entries are buttons that open the details
@@ -1158,6 +1169,10 @@ $bubble-radius: 1.1rem;
 #calendar .calendar-view .day-entry-freed {
     opacity: 0.5;
     text-decoration: line-through;
+}
+
+#calendar .calendar-view .day-entry-no_show {
+    opacity: 0.5;
 }
 
 /* Rich text editors (Notices page) keep a white writing area whatever the

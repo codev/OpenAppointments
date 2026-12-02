@@ -1117,3 +1117,4 @@ lv:
     allow_overlap: "Atļaut pārklāšanos ar esošajiem pierakstiem"
     unavailability_pick_stylist_first: "Atzīmējiet vismaz vienu stilistu, lai iestatītu laiku."
     messages_bounced: "Neizdevās piegādāt uz {address}"
+    delete_instead_of_cancel_warning: "Dzēšana atcelšanas vietā izņems pierakstu no kalendāra un no klienta vēstures"

@@ -1117,3 +1117,4 @@ lt:
     allow_overlap: "Leisti persidengti su esamais vizitais"
     unavailability_pick_stylist_first: "Pažymėkite bent vieną kirpėją, kad nustatytumėte laiką."
     messages_bounced: "Nepavyko pristatyti adresu {address}"
+    delete_instead_of_cancel_warning: "Ištrynus, o ne atšaukus, vizitas bus pašalintas iš kalendoriaus ir kliento istorijos"

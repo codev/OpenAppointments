@@ -1117,3 +1117,4 @@ hu:
     allow_overlap: "Átfedés engedélyezése meglévő időpontokkal"
     unavailability_pick_stylist_first: "Jelöljön be legalább egy fodrászt az időpont megadásához."
     messages_bounced: "Nem sikerült kézbesíteni ide: {address}"
+    delete_instead_of_cancel_warning: "A lemondás helyetti törlés eltávolítja az időpontot a naptárból és az ügyfél előzményeiből"

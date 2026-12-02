@@ -1117,3 +1117,4 @@ ca:
     allow_overlap: "Permet solapar-se amb cites existents"
     unavailability_pick_stylist_first: "Marqueu almenys un estilista per fixar l'hora."
     messages_bounced: "No s'ha pogut lliurar a {address}"
+    delete_instead_of_cancel_warning: "Eliminar en lloc de cancel·lar esborrarà la cita del calendari i de l'historial del client"

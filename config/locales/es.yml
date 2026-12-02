@@ -1117,3 +1117,4 @@ es:
     allow_overlap: "Permitir solaparse con citas existentes"
     unavailability_pick_stylist_first: "Marque al menos un estilista para fijar la hora."
     messages_bounced: "No se pudo entregar a {address}"
+    delete_instead_of_cancel_warning: "Eliminar en lugar de cancelar borrará la cita del calendario y del historial del cliente"

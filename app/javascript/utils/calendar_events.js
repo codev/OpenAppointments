@@ -601,6 +601,10 @@ App.Utils.CalendarEvents = (function () {
             if (appointment.payment_due) {
                 title += ' (' + lang('unpaid') + ')';
             }
+            // Any status but Booked is named in the title.
+            if (appointment.status && appointment.status_kind !== 'booked') {
+                title += ' (' + appointment.status + ')';
+            }
 
             return {
                 id: appointment.id,
@@ -612,9 +616,18 @@ App.Utils.CalendarEvents = (function () {
                 ...eventColors(providerColor(appointment.provider), appointment.service?.color || COLORS.default),
                 data: appointment,
                 display: 'block',
-                className: appointment.frees_slot ? 'fc-freed-slot' : '',
+                className: statusClass(appointment),
             };
         });
+    }
+
+    // A freed slot (cancelled, late cancelled, rescheduled) and a no show are
+    // faded; the freed slot struck through as well.
+    function statusClass(appointment) {
+        if (appointment.frees_slot) {
+            return 'fc-freed-slot';
+        }
+        return appointment.status_kind === 'no_show' ? 'fc-no-show' : '';
     }
 
     // A stylist with no colour of their own takes the palette's first.

@@ -1117,3 +1117,4 @@ hi:
     allow_overlap: "मौजूदा अपॉइंटमेंट के साथ ओवरलैप की अनुमति दें"
     unavailability_pick_stylist_first: "समय तय करने के लिए कम से कम एक स्टाइलिस्ट चुनें।"
     messages_bounced: "{address} पर नहीं पहुँचाया जा सका"
+    delete_instead_of_cancel_warning: "रद्द करने के बजाय हटाने से अपॉइंटमेंट कैलेंडर और ग्राहक के इतिहास से मिट जाएगा"

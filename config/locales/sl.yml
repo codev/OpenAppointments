@@ -1117,3 +1117,4 @@ sl:
     allow_overlap: "Dovoli prekrivanje z obstoječimi termini"
     unavailability_pick_stylist_first: "Označite vsaj enega frizerja, da nastavite čas."
     messages_bounced: "Ni bilo mogoče dostaviti na {address}"
+    delete_instead_of_cancel_warning: "Brisanje namesto odpovedi odstrani termin iz koledarja in iz zgodovine stranke"

@@ -1117,3 +1117,4 @@ fr:
     allow_overlap: "Autoriser le chevauchement avec des rendez-vous existants"
     unavailability_pick_stylist_first: "Cochez au moins un coiffeur pour fixer l'heure."
     messages_bounced: "Impossible de livrer à {address}"
+    delete_instead_of_cancel_warning: "Supprimer au lieu d'annuler effacera le rendez-vous du calendrier et de l'historique du client"
