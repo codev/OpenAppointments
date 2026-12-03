@@ -6,7 +6,8 @@ require "application_system_test_case"
 class CalendarModalsTest < ApplicationSystemTestCase
   # The calendar opens on the current week, so events sit today or just around now.
   def today = Date.current.strftime("%d/%m/%Y")
-  def soon = @soon ||= Time.at((wall_now.to_i / 900 + 2) * 900)
+  # The quarter hour after next, capped at 21:00 so the tests that add up to 2.5 hours stay on the day.
+  def soon = @soon ||= [ Time.at((wall_now.to_i / 900 + 2) * 900), wall_now.change(hour: 21) ].min
 
   # Stored times are the stylist's wall clock and the browser runs in London,
   # whatever zone the machine running the tests is in.
