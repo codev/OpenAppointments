@@ -38,4 +38,20 @@ class WorkingPlanExceptionTest < ActiveSupport::TestCase
     assert_equal [ { "start" => "12:00", "end" => "12:30" } ], exception.break_list
     assert_equal [], WorkingPlanException.new.break_list
   end
+
+  # The forms post breaks as a hash keyed by position; they are stored as a JSON array.
+  test "breaks keyed by position are stored and read as a list" do
+    exception = WorkingPlanException.new(breaks: { "0" => { "start" => "12:00", "end" => "12:30" }, "1" => { "start" => "15:00", "end" => "15:15" } })
+    assert_equal '[{"start":"12:00","end":"12:30"},{"start":"15:00","end":"15:15"}]', exception.breaks
+    assert_equal [ { "start" => "12:00", "end" => "12:30" }, { "start" => "15:00", "end" => "15:15" } ], exception.break_list
+
+    exception = WorkingPlanException.new(breaks: [ { "start" => "12:00", "end" => "12:30" } ])
+    assert_equal '[{"start":"12:00","end":"12:30"}]', exception.breaks
+    assert_equal [], WorkingPlanException.new(breaks: nil).break_list
+    assert_equal [], WorkingPlanException.new(breaks: "").break_list
+
+    stored = WorkingPlanException.new
+    stored[:breaks] = '{"0":{"start":"12:30","end":"13:30"}}'
+    assert_equal [ { "start" => "12:30", "end" => "13:30" } ], stored.break_list
+  end
 end

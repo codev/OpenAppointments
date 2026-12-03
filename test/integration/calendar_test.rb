@@ -322,6 +322,23 @@ class CalendarTest < ActionDispatch::IntegrationTest
     assert_equal true, response.parsed_body["success"]
   end
 
+  test "a working plan exception with a break posted as a form keeps the booking engine working" do
+    login_admin
+    date = Date.current + 7
+    post "/calendar/save_working_plan_exception", params: {
+      provider_id: users(:zane).id,
+      working_plan_exception: { startDate: date.to_s, endDate: date.to_s, startTime: "10:00", endTime: "14:00",
+                                breaks: { "0" => { start: "12:00", end: "12:30" } } }
+    }
+    assert_equal true, response.parsed_body["success"]
+    exception = WorkingPlanException.find(response.parsed_body["id"])
+    assert_equal [ { "start" => "12:00", "end" => "12:30" } ], exception.break_list
+
+    hours = Availability::Engine.new.available_hours(date.to_s, services(:haircut), users(:zane))
+    assert_includes hours, "10:00"
+    assert_not_includes hours, "12:00"
+  end
+
   test "provider cannot manage another providers events" do
     login_provider
     post "/calendar/save_unavailability", params: {
