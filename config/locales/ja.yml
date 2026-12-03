@@ -1116,3 +1116,5 @@ ja:
     free_days_marked_team: "選択した全員が空いている時間のある日に印が付きます。"
     allow_overlap: "既存の予約との重複を許可する"
     unavailability_pick_stylist_first: "時間を設定するにはスタイリストを1人以上選んでください。"
+    messages_bounced: "{address} に配信できませんでした"
+    delete_instead_of_cancel_warning: "キャンセルではなく削除すると、予約はカレンダーとお客様の履歴から消えます"

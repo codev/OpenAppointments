@@ -1116,3 +1116,5 @@ ar:
     free_days_marked_team: "يتم تمييز الأيام التي يوجد فيها وقت متاح لكل من تم اختياره."
     allow_overlap: "السماح بالتداخل مع المواعيد الحالية"
     unavailability_pick_stylist_first: "اختر مصففًا واحدًا على الأقل لتحديد الوقت."
+    messages_bounced: "تعذر التسليم إلى {address}"
+    delete_instead_of_cancel_warning: "الحذف بدلاً من الإلغاء سيحذف الموعد من التقويم ومن سجل العميل"

@@ -134,6 +134,18 @@ App.Utils.CalendarEvents = (function () {
     function configure(reloadFunction) {
         reload = reloadFunction;
         $calendarPage().on('click', '.close-popover', closePopover);
+        // A click anywhere but inside the popover or on its event closes it.
+        $(document)
+            .off('click.popover')
+            .on('click.popover', (event) => {
+                if (!$popoverTarget || $(event.target).closest('.popover').length) {
+                    return;
+                }
+                if ($popoverTarget.is(event.target) || $popoverTarget.has(event.target).length) {
+                    return;
+                }
+                closePopover();
+            });
         $calendarPage().on('click', '.edit-popover', onEditPopoverClick);
         $calendarPage().on('click', '.delete-popover', onDeletePopoverClick);
         $calendarPage().on('click', '.cancel-popover', onCancelPopoverClick);
@@ -201,6 +213,17 @@ App.Utils.CalendarEvents = (function () {
             $popoverTarget.popover('dispose');
             $popoverTarget = null;
         }
+    }
+
+    // The popover header: the event's title and the x that closes it.
+    function popoverTitle(title) {
+        return $('<div/>', {
+            class: 'd-flex align-items-center justify-content-between gap-2',
+            html: [
+                $('<span/>', {text: title}),
+                $('<button/>', {type: 'button', class: 'btn-close close-popover', 'aria-label': lang('close')}),
+            ],
+        });
     }
 
     // Event dialog: forms load into the event frame (components/event_modal.js shows it).
@@ -347,7 +370,7 @@ App.Utils.CalendarEvents = (function () {
 
         $target.popover({
             placement,
-            title: App.Utils.String.escapeHtml(info.event.title),
+            title: popoverTitle(info.event.title),
             content: $html,
             html: true,
             container: '#calendar',
@@ -578,6 +601,10 @@ App.Utils.CalendarEvents = (function () {
             if (appointment.payment_due) {
                 title += ' (' + lang('unpaid') + ')';
             }
+            // Any status but Booked is named in the title.
+            if (appointment.status && appointment.status_kind !== 'booked') {
+                title += ' (' + appointment.status + ')';
+            }
 
             return {
                 id: appointment.id,
@@ -589,9 +616,18 @@ App.Utils.CalendarEvents = (function () {
                 ...eventColors(providerColor(appointment.provider), appointment.service?.color || COLORS.default),
                 data: appointment,
                 display: 'block',
-                className: appointment.frees_slot ? 'fc-freed-slot' : '',
+                className: statusClass(appointment),
             };
         });
+    }
+
+    // A freed slot (cancelled, late cancelled, rescheduled) and a no show are
+    // faded; the freed slot struck through as well.
+    function statusClass(appointment) {
+        if (appointment.frees_slot) {
+            return 'fc-freed-slot';
+        }
+        return appointment.status_kind === 'no_show' ? 'fc-no-show' : '';
     }
 
     // A stylist with no colour of their own takes the palette's first.

@@ -58,6 +58,12 @@ App.Components.CustomerMessages = (function () {
             'class': 'bubble bubble-' + message.channel,
             'title': message.channel_label,
             'html': [
+                message.bounced
+                    ? $('<div/>', {
+                          'class': 'bubble-subject',
+                          'text': lang('messages_bounced').replace('{address}', message.from_address),
+                      })
+                    : null,
                 message.subject ? $('<div/>', {'class': 'bubble-subject', 'text': message.subject}) : null,
                 $('<div/>', {'class': 'bubble-body', 'text': message.body}),
                 $('<div/>', {'class': 'bubble-meta', 'html': $when}),

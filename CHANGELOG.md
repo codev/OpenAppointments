@@ -3,6 +3,13 @@
 The about page lists these notes; every release needs a section here matching
 CloudronManifest.json.
 
+## 4.2.0
+
+- Calendar and List: the details popover closes when you click anywhere else on the page, and from an x in its top right corner. The Close button has gone from its row of actions.
+- Delete Appointment dialog: opens with a bold warning that deleting, rather than cancelling, removes the appointment from the calendar and the client's history.
+- Calendar and List: a No Show is faded like a cancellation (without the strikethrough), and any status other than Booked is named after the title, for example "Naia - C2 (No Show)".
+- Inbox: an email the receiving server refused (a bounce) now shows as a red row reading "Could not deliver to" the address, under the client's name with a link to their page, with the subject of the email that failed and the server's reason. The email itself is marked Failed in the Messages log and on the client's messages tab. Before, a bounce appeared as an unknown sender called MAILER-DAEMON and the email stayed marked Sent.
+
 ## 4.1.0
 
 - Busy time dialog: the same free slot picker as the appointment dialog, following the ticked stylists. The date picker marks the days with a time at which every ticked stylist is free for the length, and Free times lists those times every 15 minutes; picking one sets the start. A tick box, Allow overlapping with existing appointments, swaps the list for the plain start field for holidays, sickness and anything that deliberately covers bookings; editing a busy time that sits on booked time opens with it ticked. The End field is replaced by Duration (Minutes): a calendar drag still gives its length, a new busy time starts at 30 minutes. Until a stylist is ticked the other fields and Save are greyed out. Editing a team busy time keeps its own slot for everyone in it.

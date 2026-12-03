@@ -217,7 +217,12 @@ class EventFormsTest < ActionDispatch::IntegrationTest
       assert_select "input[type=radio][name=notify_users][value='1'][checked]"
       assert_select "textarea#cancellation-reason"
       assert_select ".modal-title", text: I18n.t("ea.cancel_appointment_title")
+      assert_select ".modal-body > p.fw-bold", { count: 0 }, "the warning is for Delete only"
     end
+
+    get "/appointments/#{appointment.id}/remove", params: { kind: "delete" }
+    assert_select "form#appointment-remove-form .modal-body > p.fw-bold:first-child",
+                  text: "Deleting instead of cancelling will delete the appointment from the calendar and the client's history"
 
     post "/appointments/#{appointment.id}/remove", params: { kind: "cancel", notify_users: "0", cancellation_reason: "Away" }
     assert_response :success

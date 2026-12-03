@@ -1116,3 +1116,5 @@ zh-tw:
     free_days_marked_team: "已標示所有勾選者皆有空檔的日子。"
     allow_overlap: "允許與現有預約重疊"
     unavailability_pick_stylist_first: "請至少勾選一位設計師以設定時間。"
+    messages_bounced: "無法送達 {address}"
+    delete_instead_of_cancel_warning: "選擇刪除而非取消，會將預約從行事曆和客戶紀錄中移除"

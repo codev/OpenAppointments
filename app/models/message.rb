@@ -3,7 +3,8 @@
 class Message < ApplicationRecord
   DIRECTIONS = %w[outgoing incoming].freeze
   # Outgoing: queued, sent (the provider accepted it), delivered (the provider
-  # reported receipt) or failed, at any point. Incoming: received.
+  # reported receipt) or failed, at any point. Incoming: received, or failed
+  # for a delivery report (bounce).
   STATUSES = %w[queued sent delivered failed received].freeze
 
   belongs_to :customer, class_name: "User", optional: true
@@ -36,6 +37,16 @@ class Message < ApplicationRecord
 
   def done? = done_at.present?
 
+  def bounced? = direction == "incoming" && status == "failed"
+
+  # A delivery report came back for this email. An email already failed keeps
+  # its own error.
+  def bounced!(reason)
+    return if status == "failed"
+
+    update!(status: "failed", error: [ "Bounced", reason.presence ].compact.join(": ").truncate(255))
+  end
+
   # Done takes the message out of the Inbox (never out of the customer
   # history) and counts as read; Undo keeps it read.
   def mark_done!(user)
@@ -51,6 +62,13 @@ class Message < ApplicationRecord
 
     contact = from_address.include?("@") ? { email: from_address } : { phone: from_address }
     User.customers_by_contact(**contact).reject { |customer| customer.id == customer_id }
+  end
+
+  # The latest outgoing email to an address, within the fortnight a delivery
+  # report can reasonably refer to.
+  def self.latest_email_to(address)
+    outgoing.where(channel: "email").where("LOWER(to_address) = ?", address.to_s.downcase)
+            .where(created_at: 14.days.ago..).newest_first.first
   end
 
   def self.unread_counts_for(customer_ids)

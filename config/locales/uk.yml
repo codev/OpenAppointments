@@ -1116,3 +1116,5 @@ uk:
     free_days_marked_team: "Позначено дні, коли всі вибрані вільні в один час."
     allow_overlap: "Дозволити перетин з наявними записами"
     unavailability_pick_stylist_first: "Позначте хоча б одного майстра, щоб задати час."
+    messages_bounced: "Не вдалося доставити на {address}"
+    delete_instead_of_cancel_warning: "Видалення замість скасування прибере запис із календаря та з історії клієнта"

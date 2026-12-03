@@ -21,6 +21,21 @@ class AppointmentsPageTest < ApplicationSystemTestCase
     assert_no_text "Content missing"
   end
 
+  test "the popover closes from the x in its header or a click elsewhere, with no Close button" do
+    visit appointments_url(date: @date)
+    find(".day-entry-appointment", text: "JX - Trim Cut", wait: 5).click
+    within(".popover", wait: 5) do
+      assert_no_selector "button", text: "Close"
+      assert_selector ".popover-header .btn-close.close-popover"
+    end
+    find(".provider-column h6", text: "Zane").click
+    assert_no_selector ".popover", wait: 5
+
+    find(".day-entry-appointment", text: "JX - Trim Cut").click
+    find(".popover .popover-header .btn-close", wait: 5).click
+    assert_no_selector ".popover", wait: 5
+  end
+
   test "columns list the day's entries, a free slot opens a prefilled dialog, and the toolbar is URL state" do
     visit appointments_url(date: @date)
     assert_selector ".provider-column[data-provider-id='#{users(:zane).id}'] h6", text: "Zane", wait: 5

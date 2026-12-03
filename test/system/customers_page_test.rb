@@ -179,6 +179,19 @@ class CustomerMessageBubblesTest < ApplicationSystemTestCase
     assert_no_selector "#load-more-messages"
   end
 
+  test "a bounce is a failed incoming bubble opening with the address it could not reach" do
+    Appointment.where(id_users_customer: users(:jx).id).delete_all
+    Message.create!(direction: "incoming", channel: "email", status: "failed", from_address: users(:jx).email,
+                    customer_id: users(:jx).id, subject: "Your appointment is confirmed", body: "550 5.1.1 No such user")
+    login_as_admin
+    visit customers_url(customer_id: users(:jx).id, section: "messages")
+    row = find("#customer-messages .bubble-row.in.failed", wait: 5)
+    subjects = row.all(".bubble-subject").map(&:text)
+    assert_equal [ "Could not deliver to #{users(:jx).email}", "Your appointment is confirmed" ], subjects
+    assert_selector "#customer-messages .bubble-row.in.failed .bubble-body", text: "550 5.1.1 No such user"
+    assert_selector "#customer-messages .bubble-row.in.failed .bubble-meta", text: "Failed - Email"
+  end
+
   test "a long message is capped at three quarters of the thread width" do
     Appointment.where(id_users_customer: users(:jx).id).delete_all
     incoming("Running late " * 40, 1.hour.ago)

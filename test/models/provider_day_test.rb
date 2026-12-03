@@ -26,6 +26,18 @@ class ProviderDayTest < ActiveSupport::TestCase
     end
   end
 
+  test "a No Show entry has its own kind and every status but Booked is named in the title" do
+    make = lambda do |hour, status|
+      Appointment.create!(provider: users(:zane), customer: users(:jx), service: services(:haircut),
+                          start_datetime: "2026-07-20 #{hour}:00:00", end_datetime: "2026-07-20 #{hour}:30:00", status: status)
+    end
+    rows = [ make.call(10, "Booked"), make.call(11, "No Show"), make.call(12, "Cancelled"), make.call(13, "Confirmed") ]
+    entries = day_for(users(:zane), appointments: rows).entries.reject { |entry| %w[free break].include?(entry.kind) }
+    assert_equal %w[appointment no_show freed appointment], entries.map(&:kind)
+    assert_equal [ "JX - Trim Cut", "JX - Trim Cut (No Show)", "JX - Trim Cut (Cancelled)", "JX - Trim Cut (Confirmed)" ],
+                 entries.map(&:title)
+  end
+
   test "breaks in the working plan show as break entries, not as free time" do
     entries = day_for(users(:zane)).entries # fixture plan: 09:00 to 18:00 with a 14:30 to 15:00 break
     break_entry = entries.find { |entry| entry.kind == "break" }

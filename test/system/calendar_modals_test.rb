@@ -6,7 +6,8 @@ require "application_system_test_case"
 class CalendarModalsTest < ApplicationSystemTestCase
   # The calendar opens on the current week, so events sit today or just around now.
   def today = Date.current.strftime("%d/%m/%Y")
-  def soon = @soon ||= Time.at((wall_now.to_i / 900 + 2) * 900)
+  # The quarter hour after next, capped at 21:00 so the tests that add up to 2.5 hours stay on the day.
+  def soon = @soon ||= [ Time.at((wall_now.to_i / 900 + 2) * 900), wall_now.change(hour: 21) ].min
 
   # Stored times are the stylist's wall clock and the browser runs in London,
   # whatever zone the machine running the tests is in.
@@ -107,6 +108,23 @@ class CalendarModalsTest < ApplicationSystemTestCase
       getComputedStyle([...document.querySelectorAll('.fc-event')].find((e) => e.textContent.includes('JX'))).backgroundColor
     JS
     assert_match(/\Argb\(\d+, \d+, \d+\)\z/, background, "expected an opaque colour, got #{background}")
+  end
+
+  test "a No Show event is faded and every status but Booked is named in the title" do
+    make = lambda do |start, status|
+      Appointment.create!(provider: users(:zane), customer: users(:jx), service: services(:haircut),
+                          start_datetime: start, end_datetime: start + 30.minutes, status: status)
+    end
+    make.call(soon, "No Show")
+    make.call(soon + 1.hour, "Late Cancel") # Cancelled starts unticked in the Statuses filter
+    make.call(soon + 2.hours, "Booked")
+    visit calendar_url
+    assert_selector ".fc-event.fc-no-show", text: "JX - Trim Cut (No Show)", wait: 10
+    assert_selector ".fc-event.fc-freed-slot", text: "JX - Trim Cut (Late Cancel)"
+    assert_selector ".fc-event:not(.fc-no-show):not(.fc-freed-slot)", text: "JX - Trim Cut"
+    assert_no_selector ".fc-event", text: "(Booked)"
+    opacity = page.evaluate_script("getComputedStyle(document.querySelector('.fc-event.fc-no-show')).opacity")
+    assert_equal "0.5", opacity
   end
 
   def slot_times
@@ -246,6 +264,23 @@ class CalendarModalsTest < ApplicationSystemTestCase
     assert_operator widths["button"], :<, widths["row"] / 2, "Feed spans #{widths['button']} of #{widths['row']}px"
   end
 
+  test "the popover closes from the x in its header or a click elsewhere, with no Close button" do
+    Appointment.create!(provider: users(:zane), customer: users(:jx), service: services(:haircut),
+                        start_datetime: soon, end_datetime: soon + 30.minutes, appointment_status: AppointmentStatus.of("booked"))
+    visit calendar_url
+    open_event("JX")
+    within(".popover") do
+      assert_no_selector "button", text: "Close"
+      assert_selector ".popover-header .btn-close.close-popover"
+    end
+    find(".fc-toolbar-title").click
+    assert_no_selector ".popover", wait: 5
+
+    open_event("JX")
+    find(".popover .popover-header .btn-close").click
+    assert_no_selector ".popover", wait: 5
+  end
+
   test "an ended appointment's popover offers no Cancel and the buttons stay inside the popover" do
     start = wall_now - 40.minutes
     Appointment.create!(provider: users(:zane), customer: users(:jx), service: services(:haircut),
@@ -331,7 +366,9 @@ class CalendarModalsTest < ApplicationSystemTestCase
     other.create_settings!(username: "other", password: Passwords.hash("stylistpass1"), working_plan: users(:zane).settings.working_plan)
     ServiceProviderLink.create!(id_users: other.id, id_services: services(:haircut).id)
 
-    visit appointments_url
+    # A day both work: the List shows nothing on a non-working day.
+    date = working_day(0)
+    visit appointments_url(date: date)
     find("#calendar-actions [data-bs-toggle=dropdown]").click
     find("#insert-unavailability").click
     assert_selector "#save-unavailability", visible: true, wait: 5
@@ -342,7 +379,7 @@ class CalendarModalsTest < ApplicationSystemTestCase
       check "Other"
       select "Meeting", from: "unavailability-type"
       check "Allow overlapping with existing appointments"
-      find("#start-datetime").set("#{today} 3:00 pm\t")
+      find("#start-datetime").set("#{date.strftime('%d/%m/%Y')} 3:00 pm\t")
       fill_in "unavailability-duration", with: "60"
       fill_in "unavailability-notes", with: "All staff"
       click_on "Save"

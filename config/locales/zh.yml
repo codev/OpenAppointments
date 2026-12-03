@@ -1116,3 +1116,5 @@ zh:
     free_days_marked_team: "已标记所有勾选者均有空闲时间的日子。"
     allow_overlap: "允许与现有预约重叠"
     unavailability_pick_stylist_first: "请至少勾选一位发型师以设置时间。"
+    messages_bounced: "无法送达 {address}"
+    delete_instead_of_cancel_warning: "选择删除而非取消，会将预约从日历和客户记录中移除"
