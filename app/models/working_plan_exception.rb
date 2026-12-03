@@ -26,8 +26,17 @@ class WorkingPlanException < ApplicationRecord
     result
   end
 
+  # Breaks arrive from the forms as a hash keyed by position, from the API as
+  # a list or JSON; all are stored as a JSON array of {start, end}.
+  def breaks=(value)
+    value = value.present? ? JSON.parse(value) : [] if value.is_a?(String)
+    value = value.values if value.is_a?(Hash)
+    super(Array(value).to_json)
+  end
+
   def break_list
-    breaks.present? ? JSON.parse(breaks) : []
+    list = breaks.present? ? JSON.parse(breaks) : []
+    list.is_a?(Hash) ? list.values : list
   end
 
   def day_off?

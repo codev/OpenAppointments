@@ -5,6 +5,7 @@ CloudronManifest.json.
 
 ## 4.2.0
 
+- Fixed: adding a break to a one-off working day (a working plan exception) stopped the public booking page loading with "Content missing" for every service. Breaks on one-off days are now saved in the shape the availability engine reads.
 - Calendar and List: the details popover closes when you click anywhere else on the page, and from an x in its top right corner. The Close button has gone from its row of actions.
 - Delete Appointment dialog: opens with a bold warning that deleting, rather than cancelling, removes the appointment from the calendar and the client's history.
 - Calendar and List: a No Show is faded like a cancellation (without the strikethrough), and any status other than Booked is named after the title, for example "Naia - C2 (No Show)".
