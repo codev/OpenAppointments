@@ -252,19 +252,19 @@ class EventFormsTest < ActionDispatch::IntegrationTest
     assert_equal "cancelled", appointment.reload.appointment_status.kind
   end
 
-  test "a new unavailability defaults to the next hour on the default zone's clock" do
-    Setting.set("default_timezone", "Europe/London")
-    saved = ENV["TZ"]
-    ENV["TZ"] = "UTC"
+  test "a new unavailability opened without a time has no start, so the picker lands on the first free day" do
     login_admin
-    travel_to Time.utc(2026, 8, 1, 12, 5) do
-      get "/unavailabilities/new", params: { provider_id: users(:zane).id }
-      assert_response :success
-      value = css_select("#unavailability-form #start-datetime").first["value"]
-      assert_match(/14:00|2:00 pm/i, value, "expected the London hour after 13:05, got #{value}")
-    end
-  ensure
-    saved.nil? ? ENV.delete("TZ") : ENV["TZ"] = saved
+    get "/unavailabilities/new", params: { provider_id: users(:zane).id }
+    assert_response :success
+    assert_select "#unavailability-form #start-datetime[value='']"
+    assert_select "#unavailability-form #unavailability-duration[value='30']"
+  end
+
+  test "a new unavailability given a start alone keeps it for half an hour" do
+    login_admin
+    get "/unavailabilities/new", params: { provider_id: users(:zane).id, start: "2026-07-22 12:00:00" }
+    assert_select "#unavailability-form #start-datetime[value='22/07/2026 12:00 pm']"
+    assert_select "#unavailability-form #unavailability-duration[value='30']"
   end
 
   test "unavailability form round trip and delete" do

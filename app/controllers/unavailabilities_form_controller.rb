@@ -6,14 +6,15 @@ class UnavailabilitiesFormController < ApplicationController
   DEFAULT_DURATION = 30
 
   # GET /unavailabilities/new?start=&end=&provider_id=
-  # A calendar drag gives the start and end; otherwise the next hour for half an hour.
+  # A calendar drag gives the start and end. Without them the start is empty,
+  # as on a new appointment, so the free slot picker lands on the first day
+  # the ticked stylists are free; the length is half an hour.
   def new
     head :forbidden and return if cannot?(:add, :appointments)
 
-    @unavailability = Appointment.new(start_datetime: params[:start].presence || BookingWindows.wall_clock_now.change(min: 0) + 1.hour,
-                                      end_datetime: params[:end].presence, id_users_provider: params[:provider_id].presence)
-    @unavailability.end_datetime ||= @unavailability.start_datetime + DEFAULT_DURATION.minutes
-    @duration = @unavailability.duration_minutes
+    @unavailability = Appointment.new(start_datetime: params[:start].presence, end_datetime: params[:end].presence,
+                                      id_users_provider: params[:provider_id].presence)
+    @duration = @unavailability.end_datetime ? @unavailability.duration_minutes : DEFAULT_DURATION
     form_vars([ params[:provider_id].presence&.to_i ].compact)
     render_form :form
   end
