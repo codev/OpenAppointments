@@ -43,11 +43,14 @@ class MessagesNotificationsPageTest < ApplicationSystemTestCase
     visit "/messages_notifications"
     click_on "Add"
     within(".notification-panel[data-id='']") do
-      assert_selector ".extra-question-block", visible: false
+      # A panel added to the page shows only the blocks of its event, before any field is touched.
+      assert_selector ".coming-up-block", visible: :visible, wait: 5
+      assert_selector ".extra-question-block", visible: :hidden
+      assert_selector ".cancelled-block", visible: :hidden
       fill_in "Title", with: "Access alert"
       select "Customer answered an extra question", from: "Event"
-      assert_selector ".extra-question-block", visible: true
-      assert_selector ".coming-up-block", visible: false
+      assert_selector ".extra-question-block", visible: :visible
+      assert_selector ".coming-up-block", visible: :hidden
       assert_checked_field "Pronoun"
       assert_checked_field "Access needs"
       uncheck "Pronoun"
@@ -63,6 +66,10 @@ class MessagesNotificationsPageTest < ApplicationSystemTestCase
     within(panel(notification)) do
       assert_unchecked_field "Pronoun"
       assert_checked_field "Access needs"
+      # The saved panel is drawn afresh and still shows only its event's blocks.
+      assert_selector ".extra-question-block", visible: :visible
+      assert_selector ".coming-up-block", visible: :hidden
+      assert_selector ".cancelled-block", visible: :hidden
     end
   end
 
