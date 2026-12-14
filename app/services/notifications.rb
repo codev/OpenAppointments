@@ -70,6 +70,33 @@ module Notifications
     end
   end
 
+  # Customer answered an extra question: a booking filled in new answers
+  # ({"custom_field_2" => "text"}). Each template sends the answers to its
+  # ticked questions that are long enough, to the booking's stylist and the
+  # admins. The customer audience is skipped; nobody is told their own answer.
+  def extra_questions_answered(customer, answers, appointment:)
+    return unless customer && answers.present? && Messaging.enabled?
+
+    provider = appointment.provider
+    Notification.for_trigger(:extra_question_answered).find_each do |notification|
+      lines = Messaging::Template.answer_lines(notification.answers_to_send(answers))
+      next if lines.empty?
+
+      recipients(notification, provider, nil).each do |user, audience|
+        context = Messaging::Template.appointment_context(
+          appointment: appointment, service: appointment.service, provider: provider, customer: customer,
+          recipient_timezone: user.effective_timezone, link_path: "/calendar/reschedule/#{appointment.booking_hash}"
+        ).merge("New Answers" => lines)
+        enabled_channels(notification).each do |channel_key|
+          deliver("#{notification.title} to #{audience}", appointment) do
+            queue_for(notification, Messaging.channel(channel_key), user, audience, context,
+                      appointment: appointment, customer_id: customer.id)
+          end
+        end
+      end
+    end
+  end
+
   def stylist_for(customer, now = Time.current)
     upcoming, latest = Appointment.next_and_latest(Appointment.appointments.active.where(id_users_customer: customer.id), now)
     (upcoming || latest)&.provider

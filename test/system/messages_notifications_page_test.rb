@@ -34,6 +34,38 @@ class MessagesNotificationsPageTest < ApplicationSystemTestCase
     assert_nil Notification.find_by(id: notification.id)
   end
 
+  test "the extra question event shows a tick box per question and the minimum length, and saves them" do
+    Setting.set("display_custom_field_1", "1")
+    Setting.set("label_custom_field_1", "Pronoun")
+    Setting.set("display_custom_field_2", "1")
+    Setting.set("label_custom_field_2", "Access needs")
+    login_as_admin
+    visit "/messages_notifications"
+    click_on "Add"
+    within(".notification-panel[data-id='']") do
+      assert_selector ".extra-question-block", visible: false
+      fill_in "Title", with: "Access alert"
+      select "Customer answered an extra question", from: "Event"
+      assert_selector ".extra-question-block", visible: true
+      assert_selector ".coming-up-block", visible: false
+      assert_checked_field "Pronoun"
+      assert_checked_field "Access needs"
+      uncheck "Pronoun"
+      fill_in "Only send notification if answer is", with: "4"
+      assert_text "characters or more"
+      find("input[name='notification[audiences][]'][value=provider]").check
+      find("input[name='notification[short_text]']").fill_in with: "{{Customer Name}} answered"
+      click_on "Save"
+    end
+    assert_text "Notification saved", wait: 5
+    notification = Notification.find_by!(title: "Access alert")
+    assert_equal [ "extra_question_answered", %w[2], 4 ], [ notification.event, notification.question_fields, notification.min_answer_length ]
+    within(panel(notification)) do
+      assert_unchecked_field "Pronoun"
+      assert_checked_field "Access needs"
+    end
+  end
+
   def panel(notification) = ".notification-panel[data-id='#{notification.id}']"
 
   def short_text_field = find("input[name='notification[short_text]']")

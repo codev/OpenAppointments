@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_100000) do
   create_table "action_mailbox_inbound_emails", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "message_checksum", null: false
@@ -204,6 +204,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_090000) do
     t.integer "lead_hours", default: 1
     t.string "lead_mode", default: "before"
     t.text "long_text"
+    t.integer "min_answer_length"
+    t.text "question_fields"
     t.string "send_time", default: "08:00"
     t.string "short_text"
     t.string "title", null: false

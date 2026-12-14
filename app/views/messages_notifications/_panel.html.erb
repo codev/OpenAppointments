@@ -49,6 +49,28 @@
                                id: "cancellation-scope-#{key}", class: "form-select" %>
                 <div class="form-text text-muted"><small><%= lang('notification_cancellation_scope_hint') %></small></div>
             </div>
+            <div class="extra-question-block border rounded p-3 mb-3" data-visible-when="event=extra_question_answered">
+                <div class="mb-3">
+                    <label class="form-label d-block"><%= lang('notification_questions') %></label>
+                    <%= hidden_field_tag "notification[question_fields][]", "", id: nil %>
+                    <% Messaging::Template.shown_questions.each do |attribute, label| %>
+                        <% number = attribute.delete_prefix("custom_field_") %>
+                        <div class="form-check">
+                            <%= check_box_tag "notification[question_fields][]", number, n.question_numbers.include?(number),
+                                              id: "question-#{number}-#{key}", class: "form-check-input" %>
+                            <label class="form-check-label" for="question-<%= number %>-<%= key %>"><%= label %></label>
+                        </div>
+                    <% end %>
+                    <div class="form-text text-muted"><small><%= lang('notification_questions_hint') %></small></div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <label class="form-label mb-0" for="min-answer-length-<%= key %>"><%= lang('notification_min_answer_length_before') %></label>
+                    <%= number_field_tag "notification[min_answer_length]", n.min_answer_length, id: "min-answer-length-#{key}",
+                                         class: "form-control w-auto", min: 0, step: 1, style: "max-width: 6rem" %>
+                    <span><%= lang('notification_min_answer_length_after') %></span>
+                </div>
+                <div class="form-text text-muted"><small><%= lang('notification_min_answer_length_hint') %></small></div>
+            </div>
             <div class="coming-up-block border rounded p-3 mb-3" data-visible-when="event=coming_up">
                 <div class="mb-3">
                     <%= select_tag "notification[lead_mode]",

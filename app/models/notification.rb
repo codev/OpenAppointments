@@ -2,10 +2,12 @@
 # channels are JSON string arrays.
 class Notification < ApplicationRecord
   # Dropdown order; coming_up stays on top. customer_message fires when an
-  # incoming message from a known customer arrives; the waitlist events go to
-  # waiting list signups, not to the audiences.
+  # incoming message from a known customer arrives; extra_question_answered
+  # when a booking fills in a new answer to an extra question; the waitlist
+  # events go to waiting list signups, not to the audiences.
   EVENTS = %w[coming_up created created_or_updated updated cancelled missed customer_message
-              waitlist_slot_freed waitlist_daily].freeze
+              extra_question_answered waitlist_slot_freed waitlist_daily].freeze
+  QUESTION_NUMBERS = %w[1 2 3 4 5].freeze
   AUDIENCES = %w[customer provider admins].freeze
   LEAD_MODES = %w[before day_at].freeze
   # Cancelled templates: every cancellation, only those made before the late
@@ -19,12 +21,14 @@ class Notification < ApplicationRecord
     cancelled: %w[cancelled],
     missed: %w[missed],
     customer_message: %w[customer_message],
+    extra_question_answered: %w[extra_question_answered],
     waitlist_slot_freed: %w[waitlist_slot_freed],
     waitlist_daily: %w[waitlist_daily]
   }.freeze
 
   serialize :audiences, coder: JSON
   serialize :channels, coder: JSON
+  serialize :question_fields, coder: JSON
 
   validates :title, presence: true
   validates :event, inclusion: { in: EVENTS }
@@ -32,6 +36,7 @@ class Notification < ApplicationRecord
   validates :cancellation_scope, inclusion: { in: CANCELLATION_SCOPES }
   validates :lead_days, numericality: { greater_than_or_equal_to: 0 }
   validates :lead_hours, numericality: { greater_than_or_equal_to: 0 }
+  validates :min_answer_length, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
   validates :send_time, format: { with: /\A\d{2}:\d{2}\z/ }
 
   scope :coming_up, -> { where(event: "coming_up") }
@@ -52,6 +57,20 @@ class Notification < ApplicationRecord
   # Tokens in the texts that render blank because we do not know them.
   def unknown_tokens
     Messaging::Template.unknown_tokens(short_text, long_text)
+  end
+
+  # The extra questions this template sends for: all of them until some are chosen.
+  def question_numbers
+    question_fields.nil? ? QUESTION_NUMBERS : Array(question_fields).map(&:to_s) & QUESTION_NUMBERS
+  end
+
+  # Of the new answers ({"custom_field_2" => "text"}), those to a ticked
+  # question that are long enough to send.
+  def answers_to_send(answers)
+    answers.select do |attribute, answer|
+      question_numbers.include?(attribute.to_s.delete_prefix("custom_field_")) &&
+        answer.to_s.strip.length >= [ min_answer_length.to_i, 1 ].max
+    end
   end
 
   def audience?(audience)

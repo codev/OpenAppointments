@@ -40,6 +40,10 @@ class MessagesNotificationsController < ApplicationController
       notification.lead_days = data[:day_at_days]
       notification.lead_hours = 0
     end
+    if data.key?(:question_fields)
+      notification.question_fields = Array(data[:question_fields]).map(&:to_s) & Notification::QUESTION_NUMBERS
+    end
+    notification.min_answer_length = data[:min_answer_length].presence if data.key?(:min_answer_length)
     notification.audiences = Array(data[:audiences]).select { |a| Notification::AUDIENCES.include?(a) }
     notification.channels = Array(data[:channels]).compact_blank.map(&:to_s)
     notification.save!

@@ -12,7 +12,7 @@ module Messaging
       "Appointment End Time", "Appointment Status", "Appointment Link",
       "Cancellation Reason", "Repeats", "Next Appointment", "User Name",
       "Customer Message Link", "Booking Link", "Unsubscribe Link",
-      "Customer Extra Questions", "Customer Notes", "Appointment Notes",
+      "Customer Extra Questions", "New Answers", "Customer Notes", "Appointment Notes",
       "Payment Method", "Payment Status", "Payment Instructions"
     ].freeze
 
@@ -126,11 +126,19 @@ module Messaging
     def extra_questions(customer)
       return [] unless customer
 
-      CustomerColumns.custom_fields(->(key) { I18n.t("ea.#{key}") }).filter_map do |attribute, label|
-        answer = customer.public_send(attribute).to_s.strip
+      answer_lines(shown_questions.to_h { |attribute, _label| [ attribute, customer.public_send(attribute) ] })
+    end
+
+    # "Question: answer" for each of the given answers ({"custom_field_2" =>
+    # "text"}) to a shown extra question, blank answers left out.
+    def answer_lines(answers)
+      shown_questions.filter_map do |attribute, label|
+        answer = answers[attribute].to_s.strip
         "#{label}: #{answer}" if answer.present?
       end
     end
+
+    def shown_questions = CustomerColumns.custom_fields(->(key) { I18n.t("ea.#{key}") })
 
     # The series occurrence after this one, formatted, or blank.
     def next_occurrence(appointment)
