@@ -3,6 +3,10 @@
 The about page lists these notes; every release needs a section here matching
 CloudronManifest.json.
 
+## 4.3.1
+
+- Fixed: on Messages > Notifications, a template just added with Add or just saved showed the sections of every event at once (the "Send a number of days before" timing, the cancellation choice, the extra question tick boxes) until the Event was changed again. Only the sections of the chosen event show now. Nothing was sent differently: the extra sections were ignored.
+
 ## 4.3.0
 
 - Notifications: a new event, "Customer answered an extra question". It is sent when a client fills in a new answer to one of the booking questions (for example access needs) on the booking page, to the stylist of that booking and, if ticked, the admins and assistants. Each template has a tick box per question, all ticked to start with, and "Only send notification if answer is [ ] characters or more" to skip answers such as N/A or no. The new token {{New Answers}} lists just the answers filled in, one "Question: answer" per line. A client who already has an answer on record keeps it, so booking again does not send it twice.

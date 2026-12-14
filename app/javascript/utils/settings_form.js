@@ -2,7 +2,8 @@
  * Settings forms (SettingsFormHelper): blocks with data-visible-when="a=1&b=x"
  * show only while the named fields have those values; fields with
  * data-enabled-when are disabled otherwise; textarea.rich-text gets the
- * Trumbowyg editor. Re-evaluated after each change and each Turbo Frame load.
+ * Trumbowyg editor. Re-evaluated after each change, each Turbo Frame load and
+ * each Turbo Stream render.
  */
 (function () {
     // Fields are looked up within the element's form, so a page can hold several.
@@ -37,5 +38,14 @@
         }
     });
     document.addEventListener('turbo:frame-load', update);
+    // A Turbo Stream that adds or redraws part of a form (a notification panel
+    // on Add and on Save) brings blocks in their default, shown state.
+    document.addEventListener('turbo:before-stream-render', (event) => {
+        const render = event.detail.render;
+        event.detail.render = async (stream) => {
+            await render(stream);
+            update();
+        };
+    });
     App.page(update);
 })();
