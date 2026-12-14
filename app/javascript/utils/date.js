@@ -69,6 +69,69 @@ window.App.Utils.Date = (function () {
         return dateMoment.format(format);
     }
 
+    // Moment patterns for the Date display styles, by Date Format order; the
+    // same texts DateDisplay writes on the server. Numeric is format() above.
+    const DISPLAY_PATTERNS = {
+        DMY: {
+            month_short: 'D MMM YYYY',
+            month_long: 'D MMMM YYYY',
+            day_short: 'ddd D MMM YYYY',
+            day_long: 'dddd D MMMM YYYY',
+        },
+        MDY: {
+            month_short: 'MMM D, YYYY',
+            month_long: 'MMMM D, YYYY',
+            day_short: 'ddd, MMM D, YYYY',
+            day_long: 'dddd, MMMM D, YYYY',
+        },
+        YMD: {
+            month_short: 'YYYY MMM D',
+            month_long: 'YYYY MMMM D',
+            day_short: 'YYYY MMM D, ddd',
+            day_long: 'YYYY MMMM D, dddd',
+        },
+    };
+
+    const NUMERIC_PATTERNS = {DMY: 'DD/MM/YYYY', MDY: 'MM/DD/YYYY', YMD: 'YYYY/MM/DD'};
+
+    /**
+     * The moment pattern for a date in the Date Format order and Date display style of the settings.
+     *
+     * @param {Boolean} [weekday] False leaves the day name out of the styles that have one.
+     *
+     * @return {String}
+     */
+    function displayPattern(weekday = true) {
+        const order = NUMERIC_PATTERNS[vars('date_format')] ? vars('date_format') : 'DMY';
+        let style = vars('date_display') || 'numeric';
+
+        if (!weekday) {
+            style = {day_short: 'month_short', day_long: 'month_long'}[style] || style;
+        }
+
+        return DISPLAY_PATTERNS[order][style] || NUMERIC_PATTERNS[order];
+    }
+
+    /**
+     * Write a date for reading, as the Date display setting says. Date fields keep format().
+     *
+     * @param {String|Date} dateValue The date to write.
+     * @param {Boolean} [withHours] Whether to add the time.
+     *
+     * @return {String}
+     */
+    function display(dateValue, withHours = false) {
+        const dateMoment = moment(dateValue);
+
+        if (!dateMoment.isValid()) {
+            throw new Error(`Invalid date value provided: ${dateValue}`);
+        }
+
+        const timeFormat = vars('time_format') === 'military' ? 'HH:mm' : 'h:mm a';
+
+        return dateMoment.format(withHours ? `${displayPattern()} ${timeFormat}` : displayPattern());
+    }
+
     /**
      * Get the Id of a Weekday using the US week format and day names (Sunday=0) as used in the JS code of the
      * application, case-insensitive, short and long names supported.
@@ -191,6 +254,8 @@ window.App.Utils.Date = (function () {
 
     return {
         format,
+        display,
+        displayPattern,
         getWeekdayId,
         sortWeekDictionary,
         getWeekdayName,

@@ -322,11 +322,9 @@ App.Utils.WorkingPlan = (function () {
             // Format the date range display
             let dateDisplay;
             if (startDate === endDate) {
-                dateDisplay = App.Utils.Date.format(startDate, vars('date_format'), vars('time_format'), false);
+                dateDisplay = App.Utils.Date.display(startDate);
             } else {
-                dateDisplay = App.Utils.Date.format(startDate, vars('date_format'), vars('time_format'), false) +
-                    ' - ' +
-                    App.Utils.Date.format(endDate, vars('date_format'), vars('time_format'), false);
+                dateDisplay = App.Utils.Date.display(startDate) + ' - ' + App.Utils.Date.display(endDate);
             }
 
             return $('<tr/>', {

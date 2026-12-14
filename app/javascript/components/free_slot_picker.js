@@ -153,7 +153,7 @@ App.Components.FreeSlotPicker = (function () {
     // A start that is not a free time (off the step, a clash) stays in view as
     // Other time or, when editing a busy time, with the overlap box ticked, as
     // does whatever was typed once either was chosen. A new busy time never
-    // opens ticked: its default start just gives way to the list.
+    // opens ticked: a start given by a calendar drag just gives way to the list.
     function renderHours(date, hours) {
         const $select = $time().empty();
         const start = currentStart();

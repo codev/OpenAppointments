@@ -104,12 +104,7 @@ App.Utils.CalendarEventPopover = (function () {
      * @returns {string} Formatted datetime string.
      */
     function formatDateTime(datetime) {
-        return App.Utils.Date.format(
-            moment(datetime).format('YYYY-MM-DD HH:mm:ss'),
-            vars('date_format'),
-            vars('time_format'),
-            true,
-        );
+        return App.Utils.Date.display(moment(datetime).format('YYYY-MM-DD HH:mm:ss'), true);
     }
 
     /**
@@ -251,7 +246,7 @@ App.Utils.CalendarEventPopover = (function () {
             if (!time) {
                 return '-';
             }
-            return App.Utils.Date.format(date + ' ' + time, vars('date_format'), vars('time_format'), true);
+            return App.Utils.Date.display(date + ' ' + time, true);
         };
 
         const isNonWorking = !startTime;

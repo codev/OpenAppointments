@@ -93,6 +93,22 @@ class TenToEightTest < ActiveSupport::TestCase
     assert_equal "booked", booked.status_kind
   end
 
+  test "a booking whose length changed in 10to8 loads beside its Rebooked row at the same start" do
+    data = extract
+    booked = data[:appointments].find { |row| row[:event_id] == "E1" }
+    data[:appointments].unshift(booked.merge(event_id: "E0", status: "Rebooked", end: booked[:start] + 15 * 60))
+    TenToEight::Load.new(data, phases: TenToEight::Load::PHASES, create_providers: true).call
+
+    bella = User.customers.find_by!(email: "bella@example.org")
+    rows = Appointment.where(id_users_customer: bella.id, start_datetime: "2026-07-15 10:00:00")
+    assert_equal %w[booked rescheduled], rows.map(&:status_kind).sort
+    assert_equal "2026-07-15 10:30:00", rows.find { |row| row.status_kind == "booked" }.end_datetime.strftime("%Y-%m-%d %H:%M:%S")
+
+    again = TenToEight::Load.new(data, phases: TenToEight::Load::PHASES, create_providers: true).call[:counts]
+    assert_equal 0, again[:appointments][:created]
+    assert_equal 4, again[:appointments][:matched]
+  end
+
   test "load keeps people who share an email or phone under different names as separate customers" do
     rows = [
       { ext_id: "p1", name: "Partner Of JX", email: users(:jx).email, phone: "" },

@@ -42,6 +42,7 @@ module BackendPage
       user_id: session[:user_id],
       role_slug: session[:role_slug],
       date_format: Setting.get("date_format"),
+      date_display: DateDisplay.style,
       time_format: Setting.get("time_format"),
       default_language: Setting.get("default_language"),
       default_timezone: Setting.get("default_timezone"),

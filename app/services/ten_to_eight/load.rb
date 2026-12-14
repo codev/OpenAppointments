@@ -501,8 +501,8 @@ module TenToEight
           next
         end
 
-        if Appointment.exists?(id_users_provider: provider_id, id_users_customer: customer_id,
-                               start_datetime: row[:start])
+        status = ten_to_eight_status(row[:status])
+        if already_loaded?(provider_id, customer_id, row[:start], status)
           counts[:matched] += 1
           next
         end
@@ -512,7 +512,7 @@ module TenToEight
             id_users_provider: provider_id, id_users_customer: customer_id,
             id_services: service_id, start_datetime: row[:start], end_datetime: row[:end],
             notes: row[:note], location: "", book_datetime: Time.now,
-            appointment_status: ten_to_eight_status(row[:status]),
+            appointment_status: status,
             payment_method: row[:payment_method], payment_reference: row[:payment_reference], paid_at: row[:paid_at]
           )
         end
@@ -520,6 +520,15 @@ module TenToEight
 
         counts[:created] += 1
       end
+    end
+
+    # A row for the same stylist, customer and start counts as this one only when
+    # both hold the slot or both freed it: a booking whose length changed keeps a
+    # Rebooked row at its own start time, and the two are separate rows.
+    def already_loaded?(provider_id, customer_id, start, status)
+      rows = Appointment.where(id_users_provider: provider_id, id_users_customer: customer_id, start_datetime: start)
+      freed = AppointmentStatus::FREE_SLOT_KINDS.include?(status&.kind)
+      (freed ? rows.where.not(id: rows.active.select(:id)) : rows.active).exists?
     end
 
     # Busy time from an ODS backup: provider, times, type by name and group.

@@ -193,6 +193,8 @@ class BookingController < ApplicationController
     # A booking only fills in what an existing record lacks, so nobody who
     # knows a customer's name and phone can take over their email, or wipe it.
     details = details.compact_blank.select { |field, _| customer[field].blank? } if customer.persisted?
+    new_answers = details.slice(*Notification::QUESTION_NUMBERS.map { |number| "custom_field_#{number}" })
+                         .select { |field, answer| answer.present? && customer[field].blank? }
     customer.assign_attributes(details.merge("timezone" => timezone))
     customer.language = session[:language] || Setting.get("default_language", "english")
     customer.save!
@@ -216,6 +218,8 @@ class BookingController < ApplicationController
       appointment.save!
       original&.update!(appointment_status: AppointmentStatus.of("rescheduled"), rescheduled_to: appointment)
     end
+
+    Notifications.extra_questions_answered(customer, new_answers, appointment: appointment)
 
     return start_checkout(appointment) if original.nil? && BookingPayment.checkout?(appointment)
 
