@@ -357,7 +357,18 @@ App.Pages.Calendar = (function () {
                 },
                 // Day view: a column per stylist, scrolling sideways rather than
                 // squashing; an appointment changes stylist by editing, not dragging.
-                views: {[DAY_VIEW]: {buttonText: lang('day'), dayMinWidth: COLUMN_MIN_WIDTH}},
+                // Titles in the Date display of the settings: the day in full, the
+                // week as a range without day names (its columns carry them), the
+                // month by name.
+                views: {
+                    [DAY_VIEW]: {
+                        buttonText: lang('day'),
+                        dayMinWidth: COLUMN_MIN_WIDTH,
+                        titleFormat: App.Utils.Date.displayPattern(),
+                    },
+                    [WEEK_VIEW]: {titleFormat: App.Utils.Date.displayPattern(false)},
+                    [MONTH_VIEW]: {titleFormat: /short/.test(vars('date_display')) ? 'MMM YYYY' : 'MMMM YYYY'},
+                },
                 resourceOrder: 'title',
                 eventResourceEditable: false,
                 resourceLabelDidMount: paintColumnHeader,

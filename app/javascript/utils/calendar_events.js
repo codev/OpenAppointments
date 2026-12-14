@@ -70,6 +70,18 @@ App.Utils.CalendarEvents = (function () {
         return Math.max(window.innerHeight - offset, 700);
     }
 
+    // Week view column heads: the day name with the date in the Date Format
+    // order, the month by name unless the Date display is numeric.
+    function dayHeaderFormat() {
+        const dayFirst = vars('date_format') === 'DMY';
+
+        if ((vars('date_display') || 'numeric') === 'numeric') {
+            return dayFirst ? 'ddd D/M' : 'ddd M/D';
+        }
+
+        return dayFirst ? 'ddd D MMM' : 'ddd MMM D';
+    }
+
     /**
      * FullCalendar options common to every calendar instance.
      *
@@ -108,7 +120,7 @@ App.Utils.CalendarEvents = (function () {
             eventColor: COLORS.default,
             slotLabelFormat: slotTimeFormat,
             allDayContent: lang('all_day'),
-            dayHeaderFormat: vars('date_format') === 'DMY' ? 'ddd D/M' : 'ddd M/D',
+            dayHeaderFormat: dayHeaderFormat(),
             selectable: true,
             selectMirror: true,
             themeSystem: 'bootstrap5',

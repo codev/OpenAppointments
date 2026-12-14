@@ -39,7 +39,7 @@ App.Components.EventModal = (function () {
         }
 
         const dates = skipped
-            .map((entry) => App.Utils.Date.format(entry.date, vars('date_format'), vars('time_format'), false))
+            .map((entry) => App.Utils.Date.display(entry.date))
             .join(', ');
 
         App.Utils.Message.show(lang('repeat'), lang('repeat_dates_not_booked').replace('{count}', skipped.length) + ' ' + dates);

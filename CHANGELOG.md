@@ -3,6 +3,11 @@
 The about page lists these notes; every release needs a section here matching
 CloudronManifest.json.
 
+## 4.3.0
+
+- Calendar: dates follow the Date Format and Date display settings (Settings > General). The Day view title is written in the chosen style, so a style with the day of the week gives for example "Mon 14 Dec 2026"; the Week view title is the range in the same style without day names, its columns name the month unless the display is numeric, and the Month view title shortens with the short styles. The appointment popover, the working plan exception popover, the list of repeat dates that could not be booked and the working plan exceptions list use the same style.
+- Import: a 10to8 booking whose length or service was changed without moving its time is exported as a Rebooked row and a Booked row at the same start. The import took the second for a duplicate of the first and left the booking out, freeing its slot. Both rows now load. The same check protects a backup restore.
+
 ## 4.2.0
 
 - Fixed: adding a break to a one-off working day (a working plan exception) stopped the public booking page loading with "Content missing" for every service. Breaks on one-off days are now saved in the shape the availability engine reads.
